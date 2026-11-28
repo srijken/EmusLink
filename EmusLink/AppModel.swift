@@ -29,6 +29,7 @@ final class AppModel {
     private var lastHealthPublish = Date.distantPast
     private var lastBackup = Date()
     private var demoTimer: DispatchSourceTimer?
+    private var statusAlerts = StatusAlerts()    // only on the Bluetooth queue
 
     private init(backup: CloudBackup) {
         self.backup = backup
@@ -75,6 +76,9 @@ final class AppModel {
             }
         }
         abrp.maybeSend(snap, location: location.latest)
+        if id == "ST1", let status = snap.status {
+            AlertNotifier.bms(status, new: statusAlerts.update(status))
+        }
 
         let now = Date()
         recordHealth(snap, id: id, now: now)
@@ -205,6 +209,7 @@ final class AppModel {
         snap.cellCount = 96; snap.cellMin = 3.86; snap.cellMax = 3.89; snap.cellAvg = 3.88
         snap.tempMin = 14; snap.tempMax = 18; snap.tempAvg = 16
         snap.firmware = "demo"
+        seedDemoCells(&snap)
         seedDemoDays()
         seedDemoHealth()
         var t = 0.0
@@ -238,6 +243,27 @@ final class AppModel {
         }
         timer.resume()
         demoTimer = timer
+    }
+
+    /// 96 made-up cells with one weak cell, and a short events log.
+    private func seedDemoCells(_ snap: inout BMSSnapshot) {
+        snap.cells.voltages = (0..<96).map { (i: Int) -> Double? in i == 37 ? 3.83 : 3.87 + Double((i * 7) % 3) / 100 }
+        snap.cells.temperatures = (0..<96).map { (i: Int) -> Double? in 14 + Double((i * 5) % 5) }
+        snap.cells.balancing = (0..<96).map { (i: Int) -> Double? in i % 31 == 4 ? 12 : 0 }
+        snap.cells.voltagesUpdated = Date()
+        snap.cells.temperaturesUpdated = Date()
+        snap.cells.balancingUpdated = Date()
+        snap.status = BMSStatus(["ST1", "00", "00", "0000", "000089E5", "27", "0000", "00", "01005004"])
+        let now = Date()
+        let base = Calendar.current.date(from: DateComponents(year: 2000, month: 1, day: 1))!
+        let log: [(code: String, ago: TimeInterval)] = [("17", 3_600), ("1B", 4_200), ("1A", 9_000),
+                                                         ("16", 9_000), ("17", 90_000), ("16", 120_000)]
+        snap.events = log.enumerated().compactMap { (i: Int, e: (code: String, ago: TimeInterval)) -> BMSEvent? in
+            let seconds = Int(now.addingTimeInterval(-e.ago).timeIntervalSince(base))
+            return BMSEvent(["LG1", String(format: "%02X", i), e.code, "FFFFFF", String(format: "%08X", seconds)])
+        }
+        snap.eventsUpdated = now
+        snap.clockOffset = 0
     }
 
     /// Five weeks of made-up days, so the weekly table shows something in the simulator.

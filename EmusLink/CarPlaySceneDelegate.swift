@@ -52,7 +52,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private func makeButtons() -> [CPGridButton] {
         let store = AppModel.shared.store
         let e = store.energy
-        let consumption = e.instantWhPerKm ?? e.last10WhPerKm
+        let consumption = e.recentWhPerKm ?? e.last10WhPerKm
 
         let buttons: [(String, UIImage)] = [
             (String(localized: "Consumption"), GaugeImage.render(value: consumption, range: -300...600, zero: 0,

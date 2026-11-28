@@ -33,6 +33,14 @@ final class BLEManager: NSObject {
     private var pollIndex = 0
     private var lastPoll = Date.distantPast
 
+    // Cell detail and the events log: the EMUS only sends these on request.
+    private let detailSequence = ["BV2", "BT4", "BB2"]
+    private var detailIndex = 0
+    private var lastDetail = Date.distantPast
+    private var connectedAt = Date.distantPast
+    private var eventsRequested = false
+    private var detailWanted = false
+
     private let defaults = UserDefaults.standard
     private var savedPeripheralID: UUID? {
         get { defaults.string(forKey: "peripheralID").flatMap(UUID.init) }
@@ -65,6 +73,16 @@ final class BLEManager: NSObject {
     // MARK: - Controls (from the UI)
 
     func reconnect() { queue.async { self.startConnecting() } }
+
+    /// While the cells screen is open the cells are requested every few seconds, otherwise every few minutes.
+    func setDetailWanted(_ on: Bool) {
+        queue.async {
+            self.detailWanted = on
+            if on { self.lastDetail = .distantPast }
+        }
+    }
+
+    func requestEvents() { queue.async { self.send("LG1") } }
 
     func forgetDevice() {
         queue.async {
@@ -109,18 +127,41 @@ final class BLEManager: NSObject {
             let id = snapshot.apply(fields) ?? "?"
             onSentence?(snapshot, id)
         }
-        pollIfNeeded()
+        let now = Date()
+        if !requestDetailIfDue(now: now) { pollIfNeeded(now: now) }
         publishIfDue()
     }
 
-    private func pollIfNeeded() {
-        guard pollingEnabled, let p = peripheral, p.state == .connected, let w = writeChar else { return }
-        let now = Date()
-        guard now.timeIntervalSince(lastPoll) >= 1.0 else { return }
+    /// Returns true if it sent a request (one request per batch of packets is enough).
+    private func requestDetailIfDue(now: Date) -> Bool {
+        // The events log once per connection, after the module has settled.
+        if !eventsRequested, now.timeIntervalSince(connectedAt) >= 5, send("LG1") {
+            eventsRequested = true
+            return true
+        }
+        guard now.timeIntervalSince(lastDetail) >= Self.detailInterval(wanted: detailWanted),
+              send(detailSequence[detailIndex % detailSequence.count]) else { return false }
+        lastDetail = now
+        detailIndex += 1
+        return true
+    }
+
+    /// Seconds between two cell requests (each request is one of BV2, BT4, BB2).
+    static func detailInterval(wanted: Bool) -> TimeInterval { wanted ? 3 : 120 }
+
+    private func pollIfNeeded(now: Date) {
+        guard pollingEnabled, now.timeIntervalSince(lastPoll) >= 1.0,
+              send(pollSequence[pollIndex % pollSequence.count]) else { return }
         lastPoll = now
-        let sentence = pollSequence[pollIndex % pollSequence.count]
         pollIndex += 1
+    }
+
+    /// Sends a request sentence (`BV2,?,` + CRC) to the only characteristic that may be written to.
+    @discardableResult
+    private func send(_ sentence: String) -> Bool {
+        guard let p = peripheral, p.state == .connected, let w = writeChar else { return false }
         p.writeValue(EmusProtocol.request(sentence), for: w, type: .withoutResponse)
+        return true
     }
 
     private func publishIfDue(force: Bool = false) {
@@ -189,6 +230,7 @@ extension BLEManager: CBCentralManagerDelegate {
         savedPeripheralID = p.identifier
         assembler.reset()
         packets = 0; valid = 0; invalid = 0; notifyOn = false
+        connectedAt = Date(); eventsRequested = false; lastDetail = .distantPast
         setConnection(.connected, name: p.name)
         log(String(localized: "Connected to \(p.name ?? "EMUS")"))
         p.discoverServices([Self.serviceUUID])

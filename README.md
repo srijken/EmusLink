@@ -63,9 +63,11 @@ With the Admin role Xcode creates the distribution certificate and the profiles 
 
 ## Screens
 
-- **Dashboard**: battery percentage with range, consumption and speed gauges, and tiles for power, average consumption, voltage, temperature and cells.
+- **Dashboard**: battery percentage with range, power (kW, negative while regenerating) and speed gauges, and tiles for consumption over the last 2 km, the trip, 10 km and 100 km, voltage, temperature and cells.
 - **Consumption**: consumption over the last 10, 25 or 50 km as a filled line (regeneration below zero), with the average and the projected range for that distance, plus averages for the trip / 10 km / 100 km and starting a new trip.
 - **Insights**: the most efficient speed (consumption per speed band of 10 km/h, with the range of speeds that is within 6 % of the lowest) and learning from trips (distance per day of the week: set, learned and measured, with the charge needed for tomorrow). Both fill up as you drive; the charge figure is advice only, the app does not control charging. Below that, battery health: the state of health per day and the cell spread at rest (the difference between the lowest and highest cell while hardly any current flows), with the last 7 days compared to the 30 before.
+- **Cells** (tap the Cells tile on the dashboard): the voltage, temperature and balancing rate of every cell, coloured by how far it is from the median cell, with the lowest and highest cell and the cells more than 20 mV off. Above it the BMS's own status (charging stage, last charging error, active protections and power reductions), below it the BMS's events log (charger connected, charging stages, warnings) with times corrected for the BMS clock. While the screen is open the app requests the cells every few seconds; otherwise every few minutes.
+- **BMS warnings**: when the BMS turns on a protection (for example cell under-voltage or no cell communication) or reduces power, the app sends a notification (also on CarPlay) and shows a banner on the dashboard.
 - **Temperature warning**: a notification, a banner on the dashboard and an alert on CarPlay when the coldest or warmest part of the pack passes a limit (default 0 °C and 45 °C, with 3 °C hysteresis).
 - **Settings**: ABRP, GPS, temperature warning, module, iCloud backup, diagnostics, version and log.
 - **Live Activity**: battery, range, consumption, power and trip distance on the lock screen, in the Dynamic Island and (iOS 26) on the CarPlay screen, plus the temperature warning. iOS only lets an app start one while it is in the foreground, so it starts when the app or its CarPlay screen is open while the module is connected; after that it keeps updating from the background (about every 10 s) and ends two minutes after the car is switched off. The widget extension (`EmusLinkWidgets`) needs iOS 18; on iOS 17 the app runs without it.
@@ -100,5 +102,12 @@ the `[sdk=iphonesimulator*]` restriction in `project.yml`.
 - `CV1`: pack voltage (0.01 V), current (signed, 0.1 A).
 - `BV1`: cell count, min/max/avg (2.00 V + n × 0.01 V), pack voltage.
 - `BT3`: count, min/max/avg temperature (n − 100 °C).
+
+Cells, status and events (layouts from the [Emus BMS Serial Protocol v2.0.12](https://emusbms.com/wp-content/uploads/2018/04/Emus_BMS_Serial_Protocol_v2.0.12.pdf); ST1, LG1 and TD1 checked against the logs):
+
+- `BV2`, `BT4`, `BB2`: one group of up to 8 cells per sentence: string, first cell (0-based), group size, then one hex byte per cell (voltage 2.00 V + n × 0.01 V, temperature n − 100 °C, balancing n / 255 of the maximum current). Only sent on request (`BV2,?,` + CRC); an empty sentence (`BV2,,,,,,,FC`) means no communication with the cells.
+- `ST1`: charging stage, last charging error, error parameter, stage duration (s), validity flags, protection flags, power reduction flags, pin flags. Firmware 2.9.2 appends four more fields that are not documented.
+- `LG1`: events log, one event per sentence, most recent first: sequence, event code, parameter, seconds since 1 January 2000 on the BMS clock. Request with `LG1,?,ED`; never send `LG1,c` (that clears the log).
+- `TD1`: the BMS clock (year, month, day, hour, minute, second as decimals) and the uptime. In the logs it was more than an hour off.
 
 The EMUS also broadcasts these sentences on its own; about 40 % arrive intact over BLE, the rest fail the CRC and are dropped. That is enough for an SoC update every few seconds, so polling is off by default.
