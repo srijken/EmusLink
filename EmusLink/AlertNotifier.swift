@@ -4,6 +4,7 @@ import UserNotifications
 /// Local notifications (also shown on CarPlay once the user allows that).
 enum AlertNotifier {
     static let temperatureCategory = "temperature"
+    static let bmsCategory = "bms"
 
     /// At launch: ask for permission and show notifications while the app is open too.
     static func setUp() {
@@ -11,6 +12,8 @@ enum AlertNotifier {
         center.delegate = ForegroundPresenter.shared
         center.setNotificationCategories([
             UNNotificationCategory(identifier: temperatureCategory, actions: [], intentIdentifiers: [],
+                                   options: [.allowInCarPlay]),
+            UNNotificationCategory(identifier: bmsCategory, actions: [], intentIdentifiers: [],
                                    options: [.allowInCarPlay]),
         ])
         center.requestAuthorization(options: [.alert, .sound, .carPlay]) { _, _ in }
@@ -41,6 +44,26 @@ enum AlertNotifier {
         // The same identifier replaces an earlier temperature warning instead of piling them up.
         let request = UNNotificationRequest(identifier: "temperature", content: content, trigger: nil)
         UNUserNotificationCenter.current().add(request)
+    }
+}
+
+extension AlertNotifier {
+    /// The text of a BMS protection or power reduction that just turned on.
+    static func bmsText(_ status: BMSStatus, new: [String]) -> (title: String, body: String) {
+        let title = status.activeProtections.isEmpty ? String(localized: "BMS reduces power")
+                                                     : String(localized: "BMS protection active")
+        return (title, new.joined(separator: ", "))
+    }
+
+    static func bms(_ status: BMSStatus, new: [String]) {
+        guard !new.isEmpty else { return }
+        let text = bmsText(status, new: new)
+        let content = UNMutableNotificationContent()
+        content.title = text.title
+        content.body = text.body
+        content.sound = .default
+        content.categoryIdentifier = bmsCategory
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "bms", content: content, trigger: nil))
     }
 }
 

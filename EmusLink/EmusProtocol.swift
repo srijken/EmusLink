@@ -77,6 +77,11 @@ struct BMSSnapshot {
     var tempMax: Double?
     var tempAvg: Double?
     var firmware: String?       // VR1
+    var cells = CellDetail()    // BV2, BT4, BB2 (only on request)
+    var status: BMSStatus?      // ST1
+    var events: [BMSEvent] = [] // LG1 (on request), most recent first
+    var eventsUpdated: Date?
+    var clockOffset: TimeInterval?  // phone time − BMS clock (TD1), to correct the times in the events log
     var lastUpdate: Date?
     var lastSocUpdate: Date?
 
@@ -117,10 +122,34 @@ struct BMSSnapshot {
             if let x = hex(4) { tempAvg = Double(x) - 100 }
         case "VR1":
             if f.count > 3 { firmware = f[3] }
+        case "BV2", "BT4", "BB2":
+            guard cells.apply(f, now: now) else { return id }   // empty: no communication with the cells
+            if let n = cellCount { cells.trim(to: n) }
+        case "ST1":
+            guard let s = BMSStatus(f) else { return id }
+            status = s
+        case "LG1":
+            applyEvent(f, now: now)
+        case "TD1":
+            if let clock = Self.bmsClock(f) { clockOffset = now.timeIntervalSince(clock) }
         default:
             return id
         }
         lastUpdate = now
         return id
+    }
+
+    /// The events log arrives as one LG1 sentence per event, most recent (sequence 0) first;
+    /// an empty `LG1,` means the log is empty. Lost sentences leave a gap, nothing more.
+    private mutating func applyEvent(_ f: [String], now: Date) {
+        guard let event = BMSEvent(f) else {
+            if f.count <= 2, f.dropFirst().allSatisfy(\.isEmpty) { events = []; eventsUpdated = now }
+            return
+        }
+        if event.sequence == 0 { events = [] }                 // the start of a fresh answer
+        events.removeAll { $0.sequence == event.sequence }
+        events.append(event)
+        events.sort { $0.sequence < $1.sequence }
+        eventsUpdated = now
     }
 }

@@ -49,7 +49,7 @@ final class EnergyTrackerTests: XCTestCase {
         XCTAssertNil(s.tripWhPerKm)
         XCTAssertNil(s.last10WhPerKm)
         XCTAssertNil(s.last100WhPerKm)
-        XCTAssertNil(s.instantWhPerKm)
+        XCTAssertNil(s.recentWhPerKm)
         XCTAssertTrue(s.recent.isEmpty)
     }
 
@@ -62,7 +62,7 @@ final class EnergyTrackerTests: XCTestCase {
         XCTAssertEqual(s.last10WhPerKm!, 200, accuracy: 2)
         XCTAssertNil(s.last100WhPerKm, "100 km average only from 20 km")
         XCTAssertEqual(s.historyKm, 5, accuracy: 0.11)
-        XCTAssertEqual(s.instantWhPerKm!, 200, accuracy: 0.001)
+        XCTAssertEqual(s.recentWhPerKm!, 200, accuracy: 2)
         XCTAssertEqual(s.powerKW, 14.4, accuracy: 0.001)
     }
 
@@ -85,10 +85,24 @@ final class EnergyTrackerTests: XCTestCase {
         XCTAssertEqual(s.last100WhPerKm!, (15 * 300 + 10 * 100) / 25.0, accuracy: 5)
     }
 
-    func testInstantConsumptionNeedsFreshSpeed() {
-        drive(km: 1, whPerKm: 200)
-        XCTAssertNotNil(tracker.summary(at: clock).instantWhPerKm)
-        XCTAssertNil(tracker.summary(at: clock + 11).instantWhPerKm, "speed older than 10 s does not count")
+    /// The dashboard shows an average over the last 2 km, not the consumption of this second.
+    func testRecentConsumptionCoversTheLastTwoKilometres() {
+        drive(km: 0.2, whPerKm: 200)
+        XCTAssertNil(tracker.summary(at: clock).recentWhPerKm, "only from 0.3 km")
+        drive(km: 5, whPerKm: 300)
+        drive(km: 2, whPerKm: 100)
+        XCTAssertEqual(tracker.summary(at: clock).recentWhPerKm!, 100, accuracy: 10)
+        XCTAssertEqual(tracker.summary(at: clock + 60).recentWhPerKm!, 100, accuracy: 10, "stays while standing still")
+    }
+
+    func testSmoothingFlattensASpike() {
+        let raw = [100.0, 100, 400, 100, 100].enumerated().map {
+            ConsumptionPoint(id: $0.offset, kmAgo: Double($0.offset), whPerKm: $0.element)
+        }
+        let smooth = EnergyTracker.smooth(raw, window: 3)
+        XCTAssertEqual(smooth.map(\.whPerKm), [100, 200, 200, 200, 100])
+        XCTAssertEqual(smooth.map(\.kmAgo), raw.map(\.kmAgo))
+        XCTAssertEqual(EnergyTracker.smooth(raw, window: 1), raw)
     }
 
     // MARK: - Chart (consumption per km)

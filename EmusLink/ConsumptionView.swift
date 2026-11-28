@@ -9,12 +9,13 @@ struct ConsumptionView: View {
 
     private static let ranges = [10, 25, 50]
 
-    /// Shorter ranges get a finer line.
-    private var bucketKm: Double { rangeKm <= 10 ? 0.2 : rangeKm <= 25 ? 0.5 : 1.0 }
+    /// Shorter ranges get a finer line; every point is then averaged with its neighbours.
+    private var bucketKm: Double { rangeKm <= 10 ? 0.5 : rangeKm <= 25 ? 1.0 : 2.0 }
 
     var body: some View {
         let e = store.energy
-        let points = EnergyTracker.curve(segments: e.recent, rangeKm: Double(rangeKm), bucketKm: bucketKm)
+        let points = EnergyTracker.smooth(
+            EnergyTracker.curve(segments: e.recent, rangeKm: Double(rangeKm), bucketKm: bucketKm), window: 3)
         let average = EnergyTracker.average(segments: e.recent, rangeKm: Double(rangeKm))
         NavigationStack {
             ScrollView {

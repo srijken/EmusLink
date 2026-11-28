@@ -21,6 +21,16 @@
         }
       }
     },
+    "%lld cells balancing" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld cellen balanceren"
+          }
+        }
+      }
+    },
     "10 km" : {
       "localizations" : {
         "nl" : {
@@ -91,6 +101,16 @@
         }
       }
     },
+    "All cells within 20 mV of the median" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle cellen binnen 20 mV van de mediaan"
+          }
+        }
+      }
+    },
     "At %lld km/h" : {
       "localizations" : {
         "nl" : {
@@ -127,6 +147,76 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemiddelde van de laatste 7 dagen"
+          }
+        }
+      }
+    },
+    "BMS protection active" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMS-beveiliging actief"
+          }
+        }
+      }
+    },
+    "BMS reduces power" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMS beperkt het vermogen"
+          }
+        }
+      }
+    },
+    "BMS started" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMS gestart"
+          }
+        }
+      }
+    },
+    "BMS status" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMS-status"
+          }
+        }
+      }
+    },
+    "Balancing" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanceren"
+          }
+        }
+      }
+    },
+    "Balancing current as a share of the maximum. The BMS balances cells above its balancing threshold, mostly at the end of charging." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanceerstroom als deel van het maximum. De BMS balanceert cellen boven zijn balanceerdrempel, vooral aan het eind van het laden."
+          }
+        }
+      }
+    },
+    "Balancing started" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balanceren gestart"
           }
         }
       }
@@ -221,6 +311,96 @@
         }
       }
     },
+    "Cannot set the balancing threshold" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan de balanceerdrempel niet instellen"
+          }
+        }
+      }
+    },
+    "Cell communication lost while charging" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communicatie met de cellen verloren tijdens het laden"
+          }
+        }
+      }
+    },
+    "Cell communication lost while pre-heating" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communicatie met de cellen verloren tijdens het voorverwarmen"
+          }
+        }
+      }
+    },
+    "Cell module overheat" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celmodule oververhit"
+          }
+        }
+      }
+    },
+    "Cell module temperature critically high" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatuur celmodule kritiek hoog"
+          }
+        }
+      }
+    },
+    "Cell or cell module temperature too high" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatuur van cel of celmodule te hoog"
+          }
+        }
+      }
+    },
+    "Cell over-voltage" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overspanning cel"
+          }
+        }
+      }
+    },
+    "Cell overheat" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel oververhit"
+          }
+        }
+      }
+    },
+    "Cell protection event" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celbeveiliging geactiveerd"
+          }
+        }
+      }
+    },
     "Cell spread" : {
       "localizations" : {
         "nl" : {
@@ -237,6 +417,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Celspreiding in rust"
+          }
+        }
+      }
+    },
+    "Cell temperature critically high" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celtemperatuur kritiek hoog"
+          }
+        }
+      }
+    },
+    "Cell under-voltage" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderspanning cel"
+          }
+        }
+      }
+    },
+    "Cell voltage critically high" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celspanning kritiek hoog"
+          }
+        }
+      }
+    },
+    "Cell voltage critically low" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celspanning kritiek laag"
           }
         }
       }
@@ -271,12 +491,92 @@
         }
       }
     },
+    "Charge current critically high" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laadstroom kritiek hoog"
+          }
+        }
+      }
+    },
+    "Charge over-current" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te hoge laadstroom"
+          }
+        }
+      }
+    },
     "Charge to at least %lld %%" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laad tot minstens %lld %%"
+          }
+        }
+      }
+    },
+    "Charger connected" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lader aangesloten"
+          }
+        }
+      }
+    },
+    "Charger disconnected" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lader losgekoppeld"
+          }
+        }
+      }
+    },
+    "Charging" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden"
+          }
+        }
+      }
+    },
+    "Charging error" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laadfout"
+          }
+        }
+      }
+    },
+    "Charging error %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laadfout %lld"
+          }
+        }
+      }
+    },
+    "Charging finished" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden klaar"
           }
         }
       }
@@ -327,6 +627,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De metingen per snelheid en per dag wissen?"
+          }
+        }
+      }
+    },
+    "Communication to cells established" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communicatie met de cellen hersteld"
           }
         }
       }
@@ -391,6 +701,66 @@
         }
       }
     },
+    "Critically high cell module temperature recovered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kritiek hoge temperatuur celmodule hersteld"
+          }
+        }
+      }
+    },
+    "Critically high cell temperature recovered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kritiek hoge celtemperatuur hersteld"
+          }
+        }
+      }
+    },
+    "Critically high charge current recovered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kritiek hoge laadstroom hersteld"
+          }
+        }
+      }
+    },
+    "Critically high discharge current recovered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kritiek hoge ontlaadstroom hersteld"
+          }
+        }
+      }
+    },
+    "Critically high voltage recovered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kritiek hoge spanning hersteld"
+          }
+        }
+      }
+    },
+    "Critically low voltage recovered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kritiek lage spanning hersteld"
+          }
+        }
+      }
+    },
     "Dashboard" : {
       "localizations" : {
         "nl" : {
@@ -437,6 +807,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wachtende data weggooien"
+          }
+        }
+      }
+    },
+    "Discharge current critically high" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ontlaadstroom kritiek hoog"
+          }
+        }
+      }
+    },
+    "Discharge over-current" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Te hoge ontlaadstroom"
           }
         }
       }
@@ -521,6 +911,26 @@
         }
       }
     },
+    "Event %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebeurtenis %lld"
+          }
+        }
+      }
+    },
+    "Events log" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gebeurtenissen"
+          }
+        }
+      }
+    },
     "Firmware" : {
       "localizations" : {
         "nl" : {
@@ -551,6 +961,26 @@
         }
       }
     },
+    "Green: within 10 mV of the median (the middle cell), yellow: within 20 mV, red: further. The BMS measures in steps of 10 mV. Lowest cell outlined in blue, highest in orange." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groen: binnen 10 mV van de mediaan (de middelste cel), geel: binnen 20 mV, rood: verder. De BMS meet in stappen van 10 mV. De laagste cel heeft een blauwe rand, de hoogste een oranje."
+          }
+        }
+      }
+    },
+    "Green: within 2 °C of the median, yellow: within 4 °C, red: further." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groen: binnen 2 °C van de mediaan, geel: binnen 4 °C, rood: verder."
+          }
+        }
+      }
+    },
     "High" : {
       "localizations" : {
         "nl" : {
@@ -561,12 +991,82 @@
         }
       }
     },
+    "High cell module temperature" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoge temperatuur celmodule"
+          }
+        }
+      }
+    },
+    "High cell module temperature, reducing power" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoge temperatuur celmodule, vermogen beperkt"
+          }
+        }
+      }
+    },
+    "High cell temperature" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoge celtemperatuur"
+          }
+        }
+      }
+    },
+    "High cell temperature, reducing power" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoge celtemperatuur, vermogen beperkt"
+          }
+        }
+      }
+    },
+    "High current" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoge stroom"
+          }
+        }
+      }
+    },
+    "High current, reducing power" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoge stroom, vermogen beperkt"
+          }
+        }
+      }
+    },
     "Highest battery temperature %lld °C (limit %lld °C)." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hoogste accutemperatuur %lld °C (grens %lld °C)."
+          }
+        }
+      }
+    },
+    "Highest: cell %lld, %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoogste: cel %lld, %@"
           }
         }
       }
@@ -641,6 +1141,16 @@
         }
       }
     },
+    "Last 2 km" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste 2 km"
+          }
+        }
+      }
+    },
     "Last backup" : {
       "localizations" : {
         "nl" : {
@@ -651,12 +1161,52 @@
         }
       }
     },
+    "Last charging error" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste laadfout"
+          }
+        }
+      }
+    },
     "Last result" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laatste resultaat"
+          }
+        }
+      }
+    },
+    "Leakage" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lekstroom"
+          }
+        }
+      }
+    },
+    "Leakage detected" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lekstroom gedetecteerd"
+          }
+        }
+      }
+    },
+    "Leakage recovered" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lekstroom hersteld"
           }
         }
       }
@@ -741,6 +1291,36 @@
         }
       }
     },
+    "Lost communication to cells" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Communicatie met de cellen verloren"
+          }
+        }
+      }
+    },
+    "Low voltage" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lage spanning"
+          }
+        }
+      }
+    },
+    "Low voltage, reducing power" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lage spanning, vermogen beperkt"
+          }
+        }
+      }
+    },
     "Lowest" : {
       "localizations" : {
         "nl" : {
@@ -757,6 +1337,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laagste accutemperatuur %lld °C (grens %lld °C): minder vermogen en terugwinning."
+          }
+        }
+      }
+    },
+    "Lowest: cell %lld, %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laagste: cel %lld, %@"
+          }
+        }
+      }
+    },
+    "Main charging" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoofdlading"
+          }
+        }
+      }
+    },
+    "Main charging started" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoofdlading gestart"
+          }
+        }
+      }
+    },
+    "Maximum charging stage duration expired" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximale duur van de laadfase verstreken"
           }
         }
       }
@@ -787,6 +1407,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Module"
+          }
+        }
+      }
+    },
+    "More than 20 mV from the median: %@" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meer dan 20 mV van de mediaan: %@"
           }
         }
       }
@@ -841,6 +1471,56 @@
         }
       }
     },
+    "No cell communication" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen communicatie met de cellen"
+          }
+        }
+      }
+    },
+    "No cell communication, cannot charge" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen communicatie met de cellen, kan niet laden"
+          }
+        }
+      }
+    },
+    "No current sensor" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen stroomsensor"
+          }
+        }
+      }
+    },
+    "No protection or power reduction active" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen beveiliging of vermogensbeperking actief"
+          }
+        }
+      }
+    },
+    "No status received yet." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen status ontvangen."
+          }
+        }
+      }
+    },
     "Not connected" : {
       "localizations" : {
         "nl" : {
@@ -867,6 +1547,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog niet genoeg kilometers gereden. Zet GPS aan in Instellingen en ga rijden."
+          }
+        }
+      }
+    },
+    "Not received yet." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog niet ontvangen."
           }
         }
       }
@@ -931,12 +1621,32 @@
         }
       }
     },
+    "Number of cells mismatch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aantal cellen klopt niet"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Pack under-voltage" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onderspanning accupakket"
           }
         }
       }
@@ -971,12 +1681,102 @@
         }
       }
     },
+    "Power reduction for cell module temperature ended" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermogensbeperking door temperatuur celmodule voorbij"
+          }
+        }
+      }
+    },
+    "Power reduction for cell temperature ended" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermogensbeperking door celtemperatuur voorbij"
+          }
+        }
+      }
+    },
+    "Power reduction for high current ended" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermogensbeperking door hoge stroom voorbij"
+          }
+        }
+      }
+    },
+    "Power reduction for low voltage ended" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vermogensbeperking door lage spanning voorbij"
+          }
+        }
+      }
+    },
+    "Pre-charging" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorladen"
+          }
+        }
+      }
+    },
+    "Pre-charging started" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorladen gestart"
+          }
+        }
+      }
+    },
+    "Pre-heating" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorverwarmen"
+          }
+        }
+      }
+    },
+    "Pre-heating started" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voorverwarmen gestart"
+          }
+        }
+      }
+    },
     "Projected range" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verwachte range"
+          }
+        }
+      }
+    },
+    "Protection %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beveiliging %lld"
           }
         }
       }
@@ -1001,6 +1801,16 @@
         }
       }
     },
+    "Refresh" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vernieuwen"
+          }
+        }
+      }
+    },
     "Remaining" : {
       "localizations" : {
         "nl" : {
@@ -1021,6 +1831,16 @@
         }
       }
     },
+    "Restarting charging" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden opnieuw gestart"
+          }
+        }
+      }
+    },
     "Restored by iOS" : {
       "localizations" : {
         "nl" : {
@@ -1037,6 +1857,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teruggezet uit iCloud"
+          }
+        }
+      }
+    },
+    "Retrying charging" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden wordt opnieuw geprobeerd"
           }
         }
       }
@@ -1181,6 +2011,16 @@
         }
       }
     },
+    "Show" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon"
+          }
+        }
+      }
+    },
     "SoH" : {
       "localizations" : {
         "nl" : {
@@ -1207,6 +2047,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Snelheid"
+          }
+        }
+      }
+    },
+    "Stage %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fase %lld"
           }
         }
       }
@@ -1241,6 +2091,16 @@
         }
       }
     },
+    "Temperature" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatuur"
+          }
+        }
+      }
+    },
     "Temperature warning" : {
       "localizations" : {
         "nl" : {
@@ -1271,12 +2131,32 @@
         }
       }
     },
+    "The BMS clock is %lld min off; the times are corrected." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De klok van de BMS loopt %lld min verkeerd; de tijden zijn gecorrigeerd."
+          }
+        }
+      }
+    },
     "The learned data and the settings are copied to your iCloud every few minutes and restored after a reinstall or on a new iPhone. After a fresh install the app waits up to 10 minutes for the backup before it writes a new one." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "De geleerde gegevens en de instellingen worden om de paar minuten naar je iCloud gekopieerd en teruggezet na een herinstallatie of op een nieuwe iPhone. Na een verse installatie wacht de app tot 10 minuten op de back-up voordat hij een nieuwe schrijft."
+          }
+        }
+      }
+    },
+    "The log is empty." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het log is leeg."
           }
         }
       }
@@ -1377,6 +2257,16 @@
         }
       }
     },
+    "Updated %@ ago" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ geleden bijgewerkt"
+          }
+        }
+      }
+    },
     "Use GPS" : {
       "localizations" : {
         "nl" : {
@@ -1427,6 +2317,16 @@
         }
       }
     },
+    "Waiting for cell data. The app asks the BMS for it every few seconds while this screen is open." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wachten op celgegevens. Zolang dit scherm open is, vraagt de app ze om de paar seconden op bij de BMS."
+          }
+        }
+      }
+    },
     "Waiting to be sent" : {
       "localizations" : {
         "nl" : {
@@ -1443,6 +2343,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waarschuwen bij accutemperatuur"
+          }
+        }
+      }
+    },
+    "Warning %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waarschuwing %lld"
           }
         }
       }

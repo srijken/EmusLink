@@ -22,7 +22,8 @@ struct EnergySummary {
     var tripWhPerKm: Double?
     var last10WhPerKm: Double?
     var last100WhPerKm: Double?
-    var instantWhPerKm: Double?
+    /// Average over the last couple of kilometres: what the car uses now, without the swings per second.
+    var recentWhPerKm: Double?
     var powerKW: Double = 0
     /// The most recent segments (oldest first), enough for the longest chart range.
     var recent: [EnergySegment] = []
@@ -143,8 +144,7 @@ final class EnergyTracker {
         s.last10WhPerKm = average(overKm: 10, minimumKm: 1)
         s.last100WhPerKm = average(overKm: 100, minimumKm: 20)
         s.powerKW = powerW / 1000
-        let v = currentSpeed(at: now)
-        s.instantWhPerKm = v > 5 ? powerW / v : nil           // W ÷ km/h = Wh/km
+        s.recentWhPerKm = average(overKm: Self.recentKm, minimumKm: 0.3)
         s.historyKm = segments.reduce(0) { $0 + $1.km }
 
         s.recent = Array(segments.suffix(Self.chartSegments))
@@ -152,6 +152,9 @@ final class EnergyTracker {
     }
 
     // MARK: - Chart
+
+    /// Distance of the "now" average on the dashboard and CarPlay, in km.
+    static let recentKm = 2.0
 
     /// Longest range the chart can show, in km.
     static let maxChartKm = 50.0
@@ -171,6 +174,18 @@ final class EnergyTracker {
             }
         }
         return points
+    }
+
+    /// Centred moving average over `window` points (odd), so single spikes (a hill, a traffic light)
+    /// do not dominate the chart. The ends average over the points that exist.
+    static func smooth(_ points: [ConsumptionPoint], window: Int) -> [ConsumptionPoint] {
+        let half = max(window, 1) / 2
+        guard half > 0, points.count > 2 else { return points }
+        return points.indices.map { i in
+            let part = points[max(0, i - half)...min(points.count - 1, i + half)]
+            let mean = part.reduce(0) { $0 + $1.whPerKm } / Double(part.count)
+            return ConsumptionPoint(id: points[i].id, kmAgo: points[i].kmAgo, whPerKm: mean)
+        }
     }
 
     /// Average consumption over the last `rangeKm` of `segments`, or nil below `minimumKm`.
