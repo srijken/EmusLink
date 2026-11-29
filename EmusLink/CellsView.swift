@@ -78,19 +78,17 @@ struct CellsView: View {
     private func cellsCard(_ s: BMSSnapshot) -> some View {
         let values = values(s.cells)
         return VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("Cells").font(.headline)
-                Spacer()
-                if let date = updated(s.cells) {
-                    Text("Updated \(date, style: .relative) ago").font(.caption).foregroundStyle(.secondary)
-                }
-            }
+            Text("Cells").font(.headline)
             Picker("Show", selection: $mode) {
                 Text("Voltage").tag(Mode.voltage)
                 Text("Temperature").tag(Mode.temperature)
                 Text("Balancing").tag(Mode.balancing)
             }
             .pickerStyle(.segmented)
+            // Right under the picker, so it stays in view together with the grid.
+            if let date = updated(s.cells) {
+                Text("Updated \(date, style: .relative) ago").font(.caption).foregroundStyle(.secondary)
+            }
 
             if values.isEmpty {
                 Text("Waiting for cell data. The app asks the BMS for it every few seconds while this screen is open.")
