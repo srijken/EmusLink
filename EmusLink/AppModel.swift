@@ -248,7 +248,15 @@ final class AppModel {
     /// 96 made-up cells with one weak cell, and a short events log.
     private func seedDemoCells(_ snap: inout BMSSnapshot) {
         snap.cells.voltages = (0..<96).map { (i: Int) -> Double? in i == 37 ? 3.83 : 3.87 + Double((i * 7) % 3) / 100 }
-        snap.cells.temperatures = (0..<96).map { (i: Int) -> Double? in 14 + Double((i * 5) % 5) }
+        // As in the car: 6 cell group modules of 16 cells, 4 sensors on the first cells of each module,
+        // a fifth input without a reading, and one sensor that gives no reading.
+        let modules: [Double] = [14, 15, 14, 16, 15, 15]
+        snap.cells.moduleTemperatures = (0..<96).map { (i: Int) -> Double? in modules[i / 16] }
+        snap.cells.temperatures = (0..<96).map { (i: Int) -> Double? in
+            i % 16 < 4 && i != 34 ? modules[i / 16] + 2 + Double(i % 3) : nil
+        }
+        snap.cells.silentSensors = Set((0..<6).map { (m: Int) -> Int in m * 16 + 4 } + [34])
+        snap.cells.moduleTemperaturesUpdated = Date()
         snap.cells.balancing = (0..<96).map { (i: Int) -> Double? in i % 31 == 4 ? 12 : 0 }
         snap.cells.voltagesUpdated = Date()
         snap.cells.temperaturesUpdated = Date()

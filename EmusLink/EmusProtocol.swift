@@ -77,7 +77,7 @@ struct BMSSnapshot {
     var tempMax: Double?
     var tempAvg: Double?
     var firmware: String?       // VR1
-    var cells = CellDetail()    // BV2, BT4, BB2 (only on request)
+    var cells = CellDetail()    // BV2, BT2, BT4, BB2 (only on request)
     var status: BMSStatus?      // ST1
     var events: [BMSEvent] = [] // LG1 (on request), most recent first
     var eventsUpdated: Date?
@@ -126,7 +126,6 @@ struct BMSSnapshot {
             if f.count > 3 { firmware = f[3] }
         case "BV2", "BT4", "BB2", "BT2":
             if rawCells.count < 400 || rawCells[Self.rawKey(f)] != nil { rawCells[Self.rawKey(f)] = f.joined(separator: ",") }
-            guard id != "BT2" else { return id }                // only kept as raw data for now
             guard cells.apply(f, now: now) else { return id }   // empty: no communication with the cells
             if let n = cellCount { cells.trim(to: n) }
         case "ST1":

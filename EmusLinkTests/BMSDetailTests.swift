@@ -46,15 +46,35 @@ final class BMSDetailTests: XCTestCase {
         XCTAssertEqual(cells.balancing[1]!, 20, accuracy: 0.01)
     }
 
-    /// 0x00 and 0xFF are no measurement; seen in the car on 29 November 2026.
-    func testCellsWithoutTemperatureHaveNoValue() {
-        var cells = CellDetail()
-        cells.apply(EmusProtocolTestsHelper.fields("BT4,00,0000,08,6464636300FFFFFF"), now: Date())
-        XCTAssertEqual(cells.temperatures.count, 8)
-        XCTAssertEqual(cells.temperatures.prefix(4).map { $0 }, [0, 0, -1, -1])
-        XCTAssertTrue(cells.temperatures.suffix(4).allSatisfy { $0 == nil })
-        XCTAssertEqual(CellDetail.lowest(cells.temperatures)?.value, -1)
-        XCTAssertEqual(CellDetail.highest(cells.temperatures)?.value, 0)
+    /// From the car (29 November 2026): 6 cell group modules of 16 cells. BT2 repeats the module's
+    /// temperature for every cell; BT4 has 4 sensors on the first cells of a module, then an input
+    /// without a reading (0x00) and no inputs (0xFF). In the third module one sensor gives no reading.
+    func testModuleTemperaturesAndSensorsFromTheCar() throws {
+        var snap = BMSSnapshot()
+        snap.cellCount = 96
+        for line in ["BT2,00,0000,08,6464646464646464", "BT2,00,0020,08,6363636363636363",
+                     "BT4,00,0000,08,6464646400FFFFFF", "BT4,00,0008,08,FFFFFFFFFFFFFFFF",
+                     "BT4,00,0020,08,6464006400FFFFFF", "BT4,00,0030,08,6565656500FFFFFF"] {
+            XCTAssertNotNil(snap.apply(EmusProtocolTestsHelper.fields(line)), line)
+        }
+        let cells = snap.cells
+        XCTAssertEqual(cells.moduleTemperatures[0], 0)
+        XCTAssertEqual(cells.moduleTemperatures[0x20], -1)
+        XCTAssertNil(cells.moduleTemperatures[0x10], "not received")
+        XCTAssertEqual(cells.sensorCells, [0, 1, 2, 3, 4, 0x20, 0x21, 0x22, 0x23, 0x24, 0x30, 0x31, 0x32, 0x33, 0x34])
+        XCTAssertEqual(cells.temperatures[0x30], 1)
+        XCTAssertNil(cells.temperatures[0x22])
+        XCTAssertEqual(cells.silentSensors, [4, 0x22, 0x24, 0x34])
+        XCTAssertEqual(CellDetail.lowest(cells.temperatures)?.value, 0)
+        XCTAssertEqual(CellDetail.highest(cells.temperatures)?.value, 1)
+
+        // A sensor that comes back is no longer silent.
+        snap.apply(EmusProtocolTestsHelper.fields("BT4,00,0020,08,6464646400FFFFFF"))
+        XCTAssertEqual(snap.cells.temperatures[0x22], 0)
+        XCTAssertFalse(snap.cells.silentSensors.contains(0x22))
+        snap.cellCount = 0x22
+        snap.apply(EmusProtocolTestsHelper.fields("BT4,00,0000,08,6464646400FFFFFF"))
+        XCTAssertTrue(snap.cells.silentSensors.allSatisfy { $0 < 0x22 }, "trimmed with the cell count")
     }
 
     /// No communication with the cells: the sentence is empty and the last values stay.
@@ -113,7 +133,8 @@ final class BMSDetailTests: XCTestCase {
             "BV2,00,0008,08,878782807D7F7F7D",
         ])
         XCTAssertTrue(snap.cells.balancing.isEmpty)
-        XCTAssertEqual(snap.cells.temperatures.count, 16, "BT2 does not fill the cell temperatures")
+        XCTAssertEqual(snap.cells.temperatures.count, 16)
+        XCTAssertEqual(snap.cells.moduleTemperatures.count, 8, "BT2 fills the module temperatures")
     }
 
     // MARK: - Status
