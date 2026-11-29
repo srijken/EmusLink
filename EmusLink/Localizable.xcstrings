@@ -361,6 +361,16 @@
         }
       }
     },
+    "Cell modules" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celmodules"
+          }
+        }
+      }
+    },
     "Cell or cell module temperature too high" : {
       "localizations" : {
         "nl" : {
@@ -857,6 +867,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "EMUS-service niet gevonden"
+          }
+        }
+      }
+    },
+    "Each sensor is shown under the number of the cell it is attached to. –: the input gives no reading." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elke sensor staat onder het nummer van de cel waar hij op zit. –: de ingang geeft geen meting."
           }
         }
       }
@@ -1531,6 +1551,16 @@
         }
       }
     },
+    "No temperature sensors reported." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen temperatuursensoren gemeld."
+          }
+        }
+      }
+    },
     "Not connected" : {
       "localizations" : {
         "nl" : {
@@ -2127,6 +2157,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temperatuur"
+          }
+        }
+      }
+    },
+    "Temperature sensors" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Temperatuursensoren"
           }
         }
       }

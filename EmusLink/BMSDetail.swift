@@ -9,16 +9,29 @@ import Foundation
 /// Every group sentence fills in up to 8 cells; cells keep their last value when a sentence is lost.
 struct CellDetail: Equatable {
     var voltages: [Double?] = []        // V    (BV2: 2.00 V + n × 0.01 V)
-    var temperatures: [Double?] = []    // °C   (BT4: n − 100)
+    /// °C (BT2: n − 100): measured on the cell module boards. With cell group modules every cell of a
+    /// module reports the same value (in the car: 6 modules of 16 cells).
+    var moduleTemperatures: [Double?] = []
+    /// °C (BT4: n − 100): the temperature sensors on the cells, by the cell they are attached to.
+    /// Only the positions with a sensor input have a value; in the car the first 4 cells of every module.
+    var temperatures: [Double?] = []
+    /// Cells whose sensor input gives no reading (BT4 0x00, while 0xFF means no input at all).
+    var silentSensors: Set<Int> = []
     var balancing: [Double?] = []       // % of the maximum balancing current (BB2: n × 100 / 255)
     var voltagesUpdated: Date?
+    var moduleTemperaturesUpdated: Date?
     var temperaturesUpdated: Date?
     var balancingUpdated: Date?
 
     /// Upper bound for a cell number: protects against a corrupt sentence that passed the CRC.
     static let maxCells = 512
 
-    var isEmpty: Bool { voltages.isEmpty && temperatures.isEmpty && balancing.isEmpty }
+    var isEmpty: Bool { voltages.isEmpty && moduleTemperatures.isEmpty && temperatures.isEmpty && balancing.isEmpty }
+
+    /// The sensor positions (cells), in order: those with a reading and those whose input gives none.
+    var sensorCells: [Int] {
+        temperatures.indices.filter { temperatures[$0] != nil || silentSensors.contains($0) }
+    }
 
     /// `BV2,00,0008,08,878782807D7F7F7D` → the first cell number and the raw bytes.
     /// Nil for an empty sentence (`BV2,,,,,,`, no communication with the cells) or a malformed one.
@@ -35,16 +48,16 @@ struct CellDetail: Equatable {
         return (first, bytes)
     }
 
-    /// BT4 byte to °C. 0x00 (−100 °C) and 0xFF (155 °C) are no measurement; in the car most cells
-    /// reported one of these (29 November 2026) although BT3 counts a temperature for every cell.
+    /// BT2/BT4 byte to °C. 0x00 (−100 °C) and 0xFF (155 °C) are no measurement: in the car (29 November
+    /// 2026) BT4 had `6464646400FFFFFF` and `FFFFFFFFFFFFFFFF` for every 16 cells.
     static func temperature(_ raw: Int) -> Double? {
         raw == 0x00 || raw == 0xFF ? nil : Double(raw) - 100
     }
 
-    /// Processes a BV2, BT4 or BB2 sentence. Returns false for other sentences or an unusable group.
+    /// Processes a BV2, BT2, BT4 or BB2 sentence. Returns false for other sentences or an unusable group.
     @discardableResult
     mutating func apply(_ f: [String], now: Date) -> Bool {
-        guard let id = f.first, ["BV2", "BT4", "BB2"].contains(id), let group = Self.group(f) else { return false }
+        guard let id = f.first, ["BV2", "BT2", "BT4", "BB2"].contains(id), let group = Self.group(f) else { return false }
         let (first, bytes) = group
         func put(_ values: inout [Double?], _ convert: (Int) -> Double?) {
             if values.count < first + bytes.count {
@@ -56,8 +69,14 @@ struct CellDetail: Equatable {
         case "BV2":
             put(&voltages) { 2.0 + Double($0) / 100 }
             voltagesUpdated = now
+        case "BT2":
+            put(&moduleTemperatures, Self.temperature)
+            moduleTemperaturesUpdated = now
         case "BT4":
             put(&temperatures, Self.temperature)
+            for (i, b) in bytes.enumerated() {
+                if b == 0x00 { silentSensors.insert(first + i) } else { silentSensors.remove(first + i) }
+            }
             temperaturesUpdated = now
         default:
             put(&balancing) { Double($0) * 100 / 255 }
@@ -70,7 +89,9 @@ struct CellDetail: Equatable {
     mutating func trim(to count: Int) {
         guard count > 0 else { return }
         if voltages.count > count { voltages.removeLast(voltages.count - count) }
+        if moduleTemperatures.count > count { moduleTemperatures.removeLast(moduleTemperatures.count - count) }
         if temperatures.count > count { temperatures.removeLast(temperatures.count - count) }
+        silentSensors = silentSensors.filter { $0 < count }
         if balancing.count > count { balancing.removeLast(balancing.count - count) }
     }
 

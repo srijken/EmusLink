@@ -62,7 +62,7 @@ struct CellsView: View {
     private func values(_ cells: CellDetail) -> [Double?] {
         switch mode {
         case .voltage: cells.voltages
-        case .temperature: cells.temperatures
+        case .temperature: cells.moduleTemperatures
         case .balancing: cells.balancing
         }
     }
@@ -70,7 +70,7 @@ struct CellsView: View {
     private func updated(_ cells: CellDetail) -> Date? {
         switch mode {
         case .voltage: cells.voltagesUpdated
-        case .temperature: cells.temperaturesUpdated
+        case .temperature: cells.moduleTemperaturesUpdated
         case .balancing: cells.balancingUpdated
         }
     }
@@ -96,9 +96,13 @@ struct CellsView: View {
                 Text("Waiting for cell data. The app asks the BMS for it every few seconds while this screen is open.")
                     .font(.footnote).foregroundStyle(.secondary)
             } else {
-                summary(values)
+                summary(values, cells: s.cells)
+                if mode == .temperature {
+                    Text("Cell modules").font(.subheadline.weight(.semibold)).padding(.top, 4)
+                }
                 grid(values)
                 Text(legend).font(.caption).foregroundStyle(.secondary)
+                if mode == .temperature { sensors(s.cells) }
             }
         }
         .font(.subheadline)
@@ -123,8 +127,16 @@ struct CellsView: View {
         }
     }
 
-    @ViewBuilder private func summary(_ values: [Double?]) -> some View {
-        if mode == .balancing {
+    private func span(_ values: [Double?]) -> String {
+        guard let low = CellDetail.lowest(values), let high = CellDetail.highest(values) else { return "–" }
+        return low.value == high.value ? unitText(low.value) : "\(String(format: "%.0f", low.value)) – \(unitText(high.value))"
+    }
+
+    @ViewBuilder private func summary(_ values: [Double?], cells: CellDetail) -> some View {
+        if mode == .temperature {
+            LabeledContent("Cell modules") { Text(verbatim: span(values)) }
+            LabeledContent("Temperature sensors") { Text(verbatim: span(cells.temperatures)) }
+        } else if mode == .balancing {
             let count = values.filter { ($0 ?? 0) > 0 }.count
             Text("\(count) cells balancing").foregroundStyle(.secondary)
         } else {
@@ -169,11 +181,38 @@ struct CellsView: View {
                 .frame(maxWidth: .infinity, minHeight: 34)
                 .background(RoundedRectangle(cornerRadius: 6).fill(color(deviations[i])))
                 .overlay {
-                    if mode != .balancing, i == low || i == high {
+                    if mode == .voltage, i == low || i == high {
                         RoundedRectangle(cornerRadius: 6).stroke(i == low ? Color.cyan : Color.orange, lineWidth: 1.5)
                     }
                 }
             }
+        }
+    }
+
+    /// The sensors on the cells (BT4), each under the number of the cell it is attached to.
+    @ViewBuilder private func sensors(_ cells: CellDetail) -> some View {
+        let list = cells.sensorCells
+        Text("Temperature sensors").font(.subheadline.weight(.semibold)).padding(.top, 4)
+        if list.isEmpty {
+            Text("No temperature sensors reported.").font(.footnote).foregroundStyle(.secondary)
+        } else {
+            let median = CellDetail.median(cells.temperatures)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 8), spacing: 4) {
+                ForEach(list, id: \.self) { i in
+                    let value = cells.temperatures[i]
+                    VStack(spacing: 1) {
+                        Text(verbatim: "\(i + 1)").font(.system(size: 9)).foregroundStyle(.secondary)
+                        Text(verbatim: text(value))
+                            .font(.system(size: 11, weight: .semibold, design: .rounded))
+                            .monospacedDigit()
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 34)
+                    .background(RoundedRectangle(cornerRadius: 6)
+                        .fill(color(value.flatMap { v in median.map { v - $0 } })))
+                }
+            }
+            Text("Each sensor is shown under the number of the cell it is attached to. –: the input gives no reading.")
+                .font(.caption).foregroundStyle(.secondary)
         }
     }
 
