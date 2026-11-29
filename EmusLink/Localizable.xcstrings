@@ -1491,6 +1491,16 @@
         }
       }
     },
+    "No cell sentences received yet." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen celzinnen ontvangen."
+          }
+        }
+      }
+    },
     "No current sensor" : {
       "localizations" : {
         "nl" : {
@@ -1791,6 +1801,16 @@
         }
       }
     },
+    "Raw data" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruwe data"
+          }
+        }
+      }
+    },
     "Recovered while braking" : {
       "localizations" : {
         "nl" : {
@@ -2011,6 +2031,16 @@
         }
       }
     },
+    "Share" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delen"
+          }
+        }
+      }
+    },
     "Show" : {
       "localizations" : {
         "nl" : {
@@ -2137,6 +2167,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "De klok van de BMS loopt %lld min verkeerd; de tijden zijn gecorrigeerd."
+          }
+        }
+      }
+    },
+    "The last cell sentences as the BMS sent them. Share them when values look wrong." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De laatste celzinnen zoals de BMS ze stuurde. Deel ze als waarden niet lijken te kloppen."
           }
         }
       }

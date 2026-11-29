@@ -35,12 +35,18 @@ struct CellDetail: Equatable {
         return (first, bytes)
     }
 
+    /// BT4 byte to °C. 0x00 (−100 °C) and 0xFF (155 °C) are no measurement; in the car most cells
+    /// reported one of these (29 November 2026) although BT3 counts a temperature for every cell.
+    static func temperature(_ raw: Int) -> Double? {
+        raw == 0x00 || raw == 0xFF ? nil : Double(raw) - 100
+    }
+
     /// Processes a BV2, BT4 or BB2 sentence. Returns false for other sentences or an unusable group.
     @discardableResult
     mutating func apply(_ f: [String], now: Date) -> Bool {
         guard let id = f.first, ["BV2", "BT4", "BB2"].contains(id), let group = Self.group(f) else { return false }
         let (first, bytes) = group
-        func put(_ values: inout [Double?], _ convert: (Int) -> Double) {
+        func put(_ values: inout [Double?], _ convert: (Int) -> Double?) {
             if values.count < first + bytes.count {
                 values += Array(repeating: nil, count: first + bytes.count - values.count)
             }
@@ -51,7 +57,7 @@ struct CellDetail: Equatable {
             put(&voltages) { 2.0 + Double($0) / 100 }
             voltagesUpdated = now
         case "BT4":
-            put(&temperatures) { Double($0) - 100 }
+            put(&temperatures, Self.temperature)
             temperaturesUpdated = now
         default:
             put(&balancing) { Double($0) * 100 / 255 }
@@ -286,6 +292,16 @@ struct BMSEvent: Equatable, Identifiable {
 }
 
 extension BMSSnapshot {
+    /// `BT4,00,0010,…` → `BT4 0010`; sorts by sentence, then by cell.
+    static func rawKey(_ f: [String]) -> String {
+        "\(f.first ?? "") \(f.count > 2 && !f[2].isEmpty ? f[2] : "-")"
+    }
+
+    /// The raw cell sentences, one per line, sorted.
+    var rawCellsText: String {
+        rawCells.sorted { $0.key < $1.key }.map(\.value).joined(separator: "\n")
+    }
+
     /// `TD1,2026,11,22,22,05,38,00,0032A0E9`: the BMS clock, read as local time. Nil if malformed.
     static func bmsClock(_ f: [String], calendar: Calendar = .current) -> Date? {
         guard f.first == "TD1", f.count >= 7 else { return nil }
