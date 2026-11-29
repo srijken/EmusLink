@@ -46,6 +46,17 @@ final class BMSDetailTests: XCTestCase {
         XCTAssertEqual(cells.balancing[1]!, 20, accuracy: 0.01)
     }
 
+    /// 0x00 and 0xFF are no measurement; seen in the car on 29 November 2026.
+    func testCellsWithoutTemperatureHaveNoValue() {
+        var cells = CellDetail()
+        cells.apply(EmusProtocolTestsHelper.fields("BT4,00,0000,08,6464636300FFFFFF"), now: Date())
+        XCTAssertEqual(cells.temperatures.count, 8)
+        XCTAssertEqual(cells.temperatures.prefix(4).map { $0 }, [0, 0, -1, -1])
+        XCTAssertTrue(cells.temperatures.suffix(4).allSatisfy { $0 == nil })
+        XCTAssertEqual(CellDetail.lowest(cells.temperatures)?.value, -1)
+        XCTAssertEqual(CellDetail.highest(cells.temperatures)?.value, 0)
+    }
+
     /// No communication with the cells: the sentence is empty and the last values stay.
     func testEmptyGroupKeepsLastValues() throws {
         var cells = CellDetail()
@@ -85,6 +96,24 @@ final class BMSDetailTests: XCTestCase {
         XCTAssertEqual(outliers[0].deviationMv, -50, accuracy: 0.01)
         XCTAssertEqual(outliers[1].deviationMv, 40, accuracy: 0.01)
         XCTAssertTrue(CellDetail.outliers([]).isEmpty)
+    }
+
+    func testRawCellSentencesAreKeptPerGroup() throws {
+        var snap = BMSSnapshot()
+        snap.apply(try fields("BT4,00,0008,08,7878787878787878,2F"))
+        snap.apply(try fields("BV2,00,0008,08,878782807D7F7F7D,A8"))
+        snap.apply(try fields("BT4,00,0000,08,777A7878787A7878,CF"))
+        snap.apply(try fields("BT4,,,,,,,3E"))
+        snap.apply(EmusProtocolTestsHelper.fields("BT2,00,0000,08,7778787878787878"))
+        XCTAssertEqual(snap.rawCellsText.components(separatedBy: "\n"), [
+            "BT2,00,0000,08,7778787878787878",
+            "BT4,,,,,,",
+            "BT4,00,0000,08,777A7878787A7878",
+            "BT4,00,0008,08,7878787878787878",
+            "BV2,00,0008,08,878782807D7F7F7D",
+        ])
+        XCTAssertTrue(snap.cells.balancing.isEmpty)
+        XCTAssertEqual(snap.cells.temperatures.count, 16, "BT2 does not fill the cell temperatures")
     }
 
     // MARK: - Status

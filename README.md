@@ -105,7 +105,7 @@ the `[sdk=iphonesimulator*]` restriction in `project.yml`.
 
 Cells, status and events (layouts from the [Emus BMS Serial Protocol v2.0.12](https://emusbms.com/wp-content/uploads/2018/04/Emus_BMS_Serial_Protocol_v2.0.12.pdf); ST1, LG1 and TD1 checked against the logs):
 
-- `BV2`, `BT4`, `BB2`: one group of up to 8 cells per sentence: string, first cell (0-based), group size, then one hex byte per cell (voltage 2.00 V + n × 0.01 V, temperature n − 100 °C, balancing n / 255 of the maximum current). Only sent on request (`BV2,?,` + CRC); an empty sentence (`BV2,,,,,,,FC`) means no communication with the cells.
+- `BV2`, `BT4`, `BB2`: one group of up to 8 cells per sentence: string, first cell (0-based), group size, then one hex byte per cell (voltage 2.00 V + n × 0.01 V, temperature n − 100 °C, balancing n / 255 of the maximum current). Only sent on request (`BV2,?,` + CRC); an empty sentence (`BV2,,,,,,,FC`) means no communication with the cells. In `BT4`, 0x00 and 0xFF mean no measurement.
 - `ST1`: charging stage, last charging error, error parameter, stage duration (s), validity flags, protection flags, power reduction flags, pin flags. Firmware 2.9.2 appends four more fields that are not documented.
 - `LG1`: events log, one event per sentence, most recent first: sequence, event code, parameter, seconds since 1 January 2000 on the BMS clock. Request with `LG1,?,ED`; never send `LG1,c` (that clears the log).
 - `TD1`: the BMS clock (year, month, day, hour, minute, second as decimals) and the uptime. In the logs it was more than an hour off.

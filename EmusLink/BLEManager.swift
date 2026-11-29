@@ -34,7 +34,7 @@ final class BLEManager: NSObject {
     private var lastPoll = Date.distantPast
 
     // Cell detail and the events log: the EMUS only sends these on request.
-    private let detailSequence = ["BV2", "BT4", "BB2"]
+    private let detailSequence = ["BV2", "BT4", "BB2", "BT2"]
     private var detailIndex = 0
     private var lastDetail = Date.distantPast
     private var connectedAt = Date.distantPast

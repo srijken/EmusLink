@@ -15,6 +15,7 @@ struct CellsView: View {
                 statusCard(s.status)
                 cellsCard(s)
                 eventsCard(s)
+                rawCard(s)
             }
             .padding()
         }
@@ -236,6 +237,31 @@ struct CellsView: View {
         }
         .font(.subheadline)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+    }
+
+    // MARK: - Raw data
+
+    /// The cell sentences as the BMS sent them, to check the decoding against another firmware.
+    private func rawCard(_ s: BMSSnapshot) -> some View {
+        let text = s.rawCellsText
+        return DisclosureGroup("Raw data") {
+            VStack(alignment: .leading, spacing: 10) {
+                if text.isEmpty {
+                    Text("No cell sentences received yet.").foregroundStyle(.secondary)
+                } else {
+                    Text("The last cell sentences as the BMS sent them. Share them when values look wrong.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                    ShareLink(item: text) { Label("Share", systemImage: "square.and.arrow.up") }
+                    Text(verbatim: text)
+                        .font(.system(size: 10, design: .monospaced))
+                        .textSelection(.enabled)
+                }
+            }
+            .padding(.top, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .font(.subheadline)
         .card()
     }
 

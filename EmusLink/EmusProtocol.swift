@@ -82,6 +82,8 @@ struct BMSSnapshot {
     var events: [BMSEvent] = [] // LG1 (on request), most recent first
     var eventsUpdated: Date?
     var clockOffset: TimeInterval?  // phone time − BMS clock (TD1), to correct the times in the events log
+    /// The last cell sentences as received (without CRC), by sentence and first cell, to check the decoding.
+    var rawCells: [String: String] = [:]
     var lastUpdate: Date?
     var lastSocUpdate: Date?
 
@@ -122,7 +124,9 @@ struct BMSSnapshot {
             if let x = hex(4) { tempAvg = Double(x) - 100 }
         case "VR1":
             if f.count > 3 { firmware = f[3] }
-        case "BV2", "BT4", "BB2":
+        case "BV2", "BT4", "BB2", "BT2":
+            if rawCells.count < 400 || rawCells[Self.rawKey(f)] != nil { rawCells[Self.rawKey(f)] = f.joined(separator: ",") }
+            guard id != "BT2" else { return id }                // only kept as raw data for now
             guard cells.apply(f, now: now) else { return id }   // empty: no communication with the cells
             if let n = cellCount { cells.trim(to: n) }
         case "ST1":
