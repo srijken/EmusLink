@@ -21,6 +21,7 @@ final class AppModel {
     let speedProfile = SpeedProfile()
     let daily = DailyDistance()
     let health = BatteryHealth()
+    let cellWatch = CellWatch()
     let temperature = TemperatureMonitor()
     let liveActivity = LiveActivityController()
     private var activityTimer: Timer?
@@ -30,6 +31,7 @@ final class AppModel {
     private var lastBackup = Date()
     private var demoTimer: DispatchSourceTimer?
     private var statusAlerts = StatusAlerts()    // only on the Bluetooth queue
+    private var lastCellSet = Date.distantPast      // only on the Bluetooth queue
 
     private init(backup: CloudBackup) {
         self.backup = backup
@@ -77,11 +79,17 @@ final class AppModel {
         }
         abrp.maybeSend(snap, location: location.latest)
         if id == "ST1", let status = snap.status {
-            AlertNotifier.bms(status, new: statusAlerts.update(status))
+            let new = statusAlerts.update(status)
+            AlertNotifier.bms(status, new: new)
+            if !new.isEmpty {
+                cellWatch.addBMSAlert(new, voltages: snap.cells.voltages, soc: snap.soc, at: Date())
+                publishCellWatch()
+            }
         }
 
         let now = Date()
         recordHealth(snap, id: id, now: now)
+        watchCells(snap, id: id, now: now)
         if now.timeIntervalSince(lastBackup) >= 300 {
             lastBackup = now
             backup.backUp(now: now)
@@ -111,6 +119,7 @@ final class AppModel {
         speedProfile.reload()
         daily.reload()
         health.reload()
+        cellWatch.reload()
         DispatchQueue.main.async { [self] in
             store.energy = energy.summary()
             refreshInsights()
@@ -121,7 +130,45 @@ final class AppModel {
     /// When the app goes to the background.
     func saveAll() {
         health.flush()
+        cellWatch.flush()
         ble.queue.async { [backup] in backup.backUp() }
+    }
+
+    // MARK: - Cell watch
+
+    /// On the Bluetooth queue: every complete set of cell voltages, and the module temperatures.
+    private func watchCells(_ snap: BMSSnapshot, id: String, now: Date) {
+        var alerts: [CellWatchEntry] = []
+        switch id {
+        case "BV2":
+            guard let set = snap.cells.completeVoltageSet(), set > lastCellSet else { return }
+            lastCellSet = set
+            alerts = cellWatch.addVoltages(snap.cells.voltages, current: snap.current, soc: snap.soc, at: now)
+        case "BT2":
+            alerts = cellWatch.addModuleTemperatures(snap.cells.moduleTemperatures, soc: snap.soc, at: now)
+        default:
+            return
+        }
+        alerts.forEach(AlertNotifier.cellWatch)
+        publishCellWatch()
+    }
+
+    private func publishCellWatch() {
+        let summary = cellWatch.summary()
+        DispatchQueue.main.async { [store] in
+            if store.cellWatch != summary { store.cellWatch = summary }
+        }
+    }
+
+    /// From the Cell watch screen (main thread).
+    func setCellBaseline(_ entry: CellWatchEntry) {
+        cellWatch.setBaseline(entry)
+        store.cellWatch = cellWatch.summary()
+    }
+
+    func clearCellWatch() {
+        cellWatch.clear()
+        store.cellWatch = cellWatch.summary()
     }
 
     // MARK: - Battery health
@@ -183,6 +230,7 @@ final class AppModel {
         store.week = daily.plan(now: now)
         store.todayKm = daily.km(on: now)
         store.health = health.summary(now: now)
+        store.cellWatch = cellWatch.summary(now: now)
     }
 
     func setLearning(_ on: Bool) {
@@ -212,6 +260,7 @@ final class AppModel {
         seedDemoCells(&snap)
         seedDemoDays()
         seedDemoHealth()
+        seedDemoCellWatch()
         var t = 0.0
         let timer = DispatchSource.makeTimerSource(queue: ble.queue)
         timer.schedule(deadline: .now(), repeating: 0.5)
@@ -297,6 +346,20 @@ final class AppModel {
             for _ in 0..<10 { health.addCells(min: 3.86, max: 3.86 + spread, current: 0, at: day) }
             health.addCells(min: 3.80, max: 3.80 + spread + 0.03, current: -80, at: day)
             health.addTemperatures(min: 6 + Double(back % 5), max: 14 + Double(back % 7), at: day)
+        }
+    }
+
+    /// Three weeks of made-up drives with a slowly weakening cell 38, so the Cell watch screen shows something.
+    private func seedDemoCellWatch() {
+        guard cellWatch.summary().entries.isEmpty else { return }
+        func cells(_ level: Double, weakMv: Double) -> [Double?] {
+            (0..<96).map { $0 == 37 ? level + weakMv / 1000 : level }
+        }
+        for back in stride(from: 21, through: 1, by: -1) {
+            guard let day = cellWatch.calendar.date(byAdding: .day, value: -back, to: Date()) else { continue }
+            let weak = -60 - Double(21 - back) * 2.5                      // −60 → −110 mV
+            cellWatch.addVoltages(cells(4.08, weakMv: weak), current: 0, soc: 95, at: day)
+            cellWatch.addVoltages(cells(3.95, weakMv: weak - 45), current: -160, soc: 90, at: day.addingTimeInterval(600))
         }
     }
 }

@@ -12,6 +12,7 @@ struct CellsView: View {
         let s = store.snapshot
         ScrollView {
             VStack(spacing: 14) {
+                CellWatchLink(summary: store.cellWatch)
                 statusCard(s.status)
                 cellsCard(s)
                 eventsCard(s)

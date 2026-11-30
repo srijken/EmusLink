@@ -14,6 +14,7 @@ struct InsightsView: View {
                     EfficientSpeedCard(summary: store.speedProfile)
                     tripsCard
                     BatteryHealthCard(summary: store.health)
+                    CellWatchLink(summary: store.cellWatch)
                     Button("Clear measurements", role: .destructive) { confirmClear = true }
                         .buttonStyle(.bordered)
                 }

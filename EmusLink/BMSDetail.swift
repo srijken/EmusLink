@@ -19,6 +19,8 @@ struct CellDetail: Equatable {
     var silentSensors: Set<Int> = []
     var balancing: [Double?] = []       // % of the maximum balancing current (BB2: n × 100 / 255)
     var voltagesUpdated: Date?
+    /// When each group of 8 voltages (by its first cell) last arrived.
+    var voltageGroups: [Int: Date] = [:]
     var moduleTemperaturesUpdated: Date?
     var temperaturesUpdated: Date?
     var balancingUpdated: Date?
@@ -69,6 +71,7 @@ struct CellDetail: Equatable {
         case "BV2":
             put(&voltages) { 2.0 + Double($0) / 100 }
             voltagesUpdated = now
+            voltageGroups[first] = now
         case "BT2":
             put(&moduleTemperatures, Self.temperature)
             moduleTemperaturesUpdated = now
@@ -89,10 +92,23 @@ struct CellDetail: Equatable {
     mutating func trim(to count: Int) {
         guard count > 0 else { return }
         if voltages.count > count { voltages.removeLast(voltages.count - count) }
+        voltageGroups = voltageGroups.filter { $0.key < count }
         if moduleTemperatures.count > count { moduleTemperatures.removeLast(moduleTemperatures.count - count) }
         if temperatures.count > count { temperatures.removeLast(temperatures.count - count) }
         silentSensors = silentSensors.filter { $0 < count }
         if balancing.count > count { balancing.removeLast(balancing.count - count) }
+    }
+
+    /// When every cell has a voltage and all groups of 8 arrived within `window` seconds of each other
+    /// (one answer to a BV2 request): the time of the oldest group. Otherwise nil, so a set that mixes
+    /// fresh groups with older ones is not compared.
+    func completeVoltageSet(window: TimeInterval = 2) -> Date? {
+        guard !voltages.isEmpty, !voltages.contains(where: { $0 == nil }) else { return nil }
+        let groups = (voltages.count + 7) / 8
+        let times = (0..<groups).compactMap { voltageGroups[$0 * 8] }
+        guard times.count == groups, let oldest = times.min(), let newest = times.max(),
+              newest.timeIntervalSince(oldest) <= window else { return nil }
+        return oldest
     }
 
     /// The known cell with the lowest / highest value.

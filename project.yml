@@ -11,8 +11,8 @@ configFiles:
 # The version for the app and its widget extension (they must match).
 settings:
   base:
-    MARKETING_VERSION: "0.6.2"
-    CURRENT_PROJECT_VERSION: "8"
+    MARKETING_VERSION: "0.7"
+    CURRENT_PROJECT_VERSION: "9"
 targets:
   EmusLink:
     type: application

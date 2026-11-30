@@ -37,6 +37,7 @@ final class BLEManager: NSObject {
     private let detailSequence = ["BV2", "BT4", "BB2", "BT2"]
     private var detailIndex = 0
     private var lastDetail = Date.distantPast
+    private var lastRequested: [String: Date] = [:]
     private var connectedAt = Date.distantPast
     private var eventsRequested = false
     private var detailWanted = false
@@ -74,7 +75,8 @@ final class BLEManager: NSObject {
 
     func reconnect() { queue.async { self.startConnecting() } }
 
-    /// While the cells screen is open the cells are requested every few seconds, otherwise every few minutes.
+    /// While the cells screen is open all cell data is requested every few seconds; otherwise only what
+    /// the cell watch needs (see `detailRequest`).
     func setDetailWanted(_ on: Bool) {
         queue.async {
             self.detailWanted = on
@@ -139,15 +141,40 @@ final class BLEManager: NSObject {
             eventsRequested = true
             return true
         }
-        guard now.timeIntervalSince(lastDetail) >= Self.detailInterval(wanted: detailWanted),
-              send(detailSequence[detailIndex % detailSequence.count]) else { return false }
+        let underLoad = -(snapshot.current ?? 0) >= CellWatch.loadCurrentA
+        guard let sentence = Self.detailRequest(now: now, wanted: detailWanted, underLoad: underLoad,
+                                                lastAny: lastDetail, last: lastRequested,
+                                                rotation: detailSequence[detailIndex % detailSequence.count]),
+              send(sentence) else { return false }
         lastDetail = now
-        detailIndex += 1
+        lastRequested[sentence] = now
+        if detailWanted { detailIndex += 1 }
         return true
     }
 
-    /// Seconds between two cell requests (each request is one of BV2, BT4, BB2).
-    static func detailInterval(wanted: Bool) -> TimeInterval { wanted ? 3 : 120 }
+    /// Seconds between two cell requests while the cells screen is open (they take turns).
+    static let screenDetailInterval: TimeInterval = 3
+    /// Without the screen: the voltages for the cell watch, faster under load to catch a sagging cell.
+    static let watchVoltageInterval: TimeInterval = 20
+    static let loadVoltageInterval: TimeInterval = 3
+    static let watchTemperatureInterval: TimeInterval = 60
+
+    /// The cell sentence to request now, or nil. `rotation` is the next one in turn for the screen.
+    /// Without the screen only BV2 (voltages) and BT2 (module temperatures) are asked for;
+    /// BT4 and BB2 are only shown on the screen.
+    static func detailRequest(now: Date, wanted: Bool, underLoad: Bool, lastAny: Date,
+                              last: [String: Date], rotation: String) -> String? {
+        if wanted {
+            return now.timeIntervalSince(lastAny) >= screenDetailInterval ? rotation : nil
+        }
+        guard now.timeIntervalSince(lastAny) >= 1 else { return nil }      // one at a time
+        func due(_ id: String, _ interval: TimeInterval) -> Bool {
+            now.timeIntervalSince(last[id] ?? .distantPast) >= interval
+        }
+        if due("BV2", underLoad ? loadVoltageInterval : watchVoltageInterval) { return "BV2" }
+        if due("BT2", watchTemperatureInterval) { return "BT2" }
+        return nil
+    }
 
     private func pollIfNeeded(now: Date) {
         guard pollingEnabled, now.timeIntervalSince(lastPoll) >= 1.0,
