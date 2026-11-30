@@ -31,6 +31,46 @@
         }
       }
     },
+    "%lld mV below the other cells. Have the battery checked, especially if this keeps growing." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mV onder de andere cellen. Laat de accu nakijken, zeker als dit blijft groeien."
+          }
+        }
+      }
+    },
+    "%lld mV below the other cells. That points to less capacity: have it checked." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mV onder de andere cellen. Dat wijst op minder capaciteit: laat het nakijken."
+          }
+        }
+      }
+    },
+    "%lld mV more than the other cells. That points to a higher internal resistance: have it checked." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mV meer dan de andere cellen. Dat wijst op een hogere interne weerstand: laat het nakijken."
+          }
+        }
+      }
+    },
+    "%lld mV more than the other cells. That points to self-discharge or a leak: stop driving and have it checked." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mV meer dan de andere cellen. Dat wijst op zelfontlading of een lek: stop met rijden en laat het nakijken."
+          }
+        }
+      }
+    },
     "10 km" : {
       "localizations" : {
         "nl" : {
@@ -101,6 +141,16 @@
         }
       }
     },
+    "After parking" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na stilstaan"
+          }
+        }
+      }
+    },
     "All cells within 20 mV of the median" : {
       "localizations" : {
         "nl" : {
@@ -117,6 +167,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bij %lld km/u"
+          }
+        }
+      }
+    },
+    "At full charge" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bij volle accu"
           }
         }
       }
@@ -147,6 +207,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gemiddelde van de laatste 7 dagen"
+          }
+        }
+      }
+    },
+    "BMS intervened" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BMS greep in"
           }
         }
       }
@@ -217,6 +287,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Balanceren gestart"
+          }
+        }
+      }
+    },
+    "Baseline" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nulmeting"
           }
         }
       }
@@ -321,6 +401,46 @@
         }
       }
     },
+    "Cell %lld dropped while parked" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel %lld gezakt tijdens stilstaan"
+          }
+        }
+      }
+    },
+    "Cell %lld low at full charge" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel %lld laag bij volle accu"
+          }
+        }
+      }
+    },
+    "Cell %lld low when nearly empty" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel %lld laag bij bijna lege accu"
+          }
+        }
+      }
+    },
+    "Cell %lld sags under load" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cel %lld zakt weg onder belasting"
+          }
+        }
+      }
+    },
     "Cell communication lost while charging" : {
       "localizations" : {
         "nl" : {
@@ -357,6 +477,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temperatuur celmodule kritiek hoog"
+          }
+        }
+      }
+    },
+    "Cell module warm" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celmodule warm"
           }
         }
       }
@@ -467,6 +597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Celspanning kritiek laag"
+          }
+        }
+      }
+    },
+    "Cell watch" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celbewaking"
           }
         }
       }
@@ -627,6 +767,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Metingen wissen"
+          }
+        }
+      }
+    },
+    "Clear the cell watch log and the baseline?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het logboek van de celbewaking en de nulmeting wissen?"
+          }
+        }
+      }
+    },
+    "Clear the log" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logboek wissen"
           }
         }
       }
@@ -1001,6 +1161,26 @@
         }
       }
     },
+    "Have it checked when the weakest cell at full charge passes 100 mV below the others or grows by 30 mV, when a cell sags 80 mV more than the others under load, when nearly empty (20 % or less) a cell is more than 150 mV below the others, or when the BMS starts reducing power." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laat het nakijken als de zwakste cel bij een volle accu meer dan 100 mV onder de andere komt of 30 mV verder zakt, als een cel onder belasting 80 mV meer wegzakt dan de andere, als bij een bijna lege accu (20 % of minder) een cel meer dan 150 mV onder de andere zit, of als het BMS vermogen gaat beperken."
+          }
+        }
+      }
+    },
+    "Have the battery checked" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laat de accu nakijken"
+          }
+        }
+      }
+    },
     "High" : {
       "localizations" : {
         "nl" : {
@@ -1197,6 +1377,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laatste resultaat"
+          }
+        }
+      }
+    },
+    "Latest measurements" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste metingen"
           }
         }
       }
@@ -1421,6 +1611,16 @@
         }
       }
     },
+    "Measures the cells by itself while you drive" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet de cellen vanzelf terwijl je rijdt"
+          }
+        }
+      }
+    },
     "Module" : {
       "localizations" : {
         "nl" : {
@@ -1457,6 +1657,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naam"
+          }
+        }
+      }
+    },
+    "Nearly empty" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bijna leeg"
           }
         }
       }
@@ -1561,6 +1771,16 @@
         }
       }
     },
+    "No warnings in the last 7 days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen waarschuwingen in de laatste 7 dagen"
+          }
+        }
+      }
+    },
     "Not connected" : {
       "localizations" : {
         "nl" : {
@@ -1607,6 +1827,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog niets gemeten. Per dag wordt één waarde bewaard; de grafieken vullen zich terwijl je rijdt."
+          }
+        }
+      }
+    },
+    "Nothing measured yet. The app measures by itself while you drive; the Cells screen does not need to be open." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog niets gemeten. De app meet vanzelf terwijl je rijdt; het celscherm hoeft niet open te staan."
           }
         }
       }
@@ -1677,6 +1907,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "One line per situation per day: the worst measurement of that day." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eén regel per situatie per dag: de slechtste meting van die dag."
           }
         }
       }
@@ -1921,6 +2161,16 @@
         }
       }
     },
+    "Rules of thumb" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vuistregels"
+          }
+        }
+      }
+    },
     "Save" : {
       "localizations" : {
         "nl" : {
@@ -2151,6 +2401,26 @@
         }
       }
     },
+    "Stop and have it checked when one cell module gets 6 °C or more warmer than the rest, or when after hours of parking without charging a cell has dropped 30 mV or more relative to the others." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop en laat het nakijken als één celmodule 6 °C of meer warmer wordt dan de rest, of als na uren stilstaan zonder laden een cel 30 mV of meer verder is gezakt dan de andere."
+          }
+        }
+      }
+    },
+    "Stop driving and have the battery checked" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop met rijden en laat de accu nakijken"
+          }
+        }
+      }
+    },
     "Temperature" : {
       "localizations" : {
         "nl" : {
@@ -2211,6 +2481,16 @@
         }
       }
     },
+    "The baseline is the first measurement at full charge (at least 90 %, at rest). Later full-charge measurements are compared with it." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De nulmeting is de eerste meting bij een volle accu (minstens 90 %, in rust). Latere metingen bij een volle accu worden ermee vergeleken."
+          }
+        }
+      }
+    },
     "The last cell sentences as the BMS sent them. Share them when values look wrong." : {
       "localizations" : {
         "nl" : {
@@ -2241,12 +2521,32 @@
         }
       }
     },
+    "The module with cell %lld is %lld °C warmer than the others. Stop driving and have it checked." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De module met cel %lld is %lld °C warmer dan de andere. Stop met rijden en laat het nakijken."
+          }
+        }
+      }
+    },
     "The spread is growing" : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "De spreiding groeit"
+          }
+        }
+      }
+    },
+    "These are rules of thumb, not hard limits. The BMS measures in steps of 10 mV." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit zijn vuistregels, geen harde grenzen. Het BMS meet in stappen van 10 mV."
           }
         }
       }
@@ -2337,6 +2637,16 @@
         }
       }
     },
+    "Under load" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onder belasting"
+          }
+        }
+      }
+    },
     "Updated %@ ago" : {
       "localizations" : {
         "nl" : {
@@ -2353,6 +2663,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GPS gebruiken"
+          }
+        }
+      }
+    },
+    "Use the latest full-charge measurement as baseline" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste meting bij volle accu als nulmeting gebruiken"
           }
         }
       }
@@ -2417,6 +2737,16 @@
         }
       }
     },
+    "Warm cell module" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warme celmodule"
+          }
+        }
+      }
+    },
     "Warn about battery temperature" : {
       "localizations" : {
         "nl" : {
@@ -2453,6 +2783,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schrijven via"
+          }
+        }
+      }
+    },
+    "cell %lld" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cel %lld"
           }
         }
       }

@@ -76,3 +76,42 @@ private final class ForegroundPresenter: NSObject, UNUserNotificationCenterDeleg
         completionHandler([.banner, .sound])
     }
 }
+
+extension AlertNotifier {
+    /// The notification for a cell watch warning; nil for a plain measurement.
+    static func cellWatchText(_ e: CellWatchEntry) -> (title: String, body: String)? {
+        guard e.level > .info else { return nil }
+        let cell = (e.cell ?? 0) + 1
+        let value = Int(abs(e.value ?? 0).rounded())
+        switch e.kind {
+        case .full:
+            return (String(localized: "Cell \(cell) low at full charge"),
+                    String(localized: "\(value) mV below the other cells. Have the battery checked, especially if this keeps growing."))
+        case .load:
+            return (String(localized: "Cell \(cell) sags under load"),
+                    String(localized: "\(value) mV more than the other cells. That points to a higher internal resistance: have it checked."))
+        case .low:
+            return (String(localized: "Cell \(cell) low when nearly empty"),
+                    String(localized: "\(value) mV below the other cells. That points to less capacity: have it checked."))
+        case .overnight:
+            return (String(localized: "Cell \(cell) dropped while parked"),
+                    String(localized: "\(value) mV more than the other cells. That points to self-discharge or a leak: stop driving and have it checked."))
+        case .warmModule:
+            return (String(localized: "Cell module warm"),
+                    String(localized: "The module with cell \(cell) is \(value) °C warmer than the others. Stop driving and have it checked."))
+        case .bmsAlert:
+            return nil                      // the BMS alert has its own notification
+        }
+    }
+
+    static func cellWatch(_ entry: CellWatchEntry) {
+        guard let text = cellWatchText(entry) else { return }
+        let content = UNMutableNotificationContent()
+        content.title = text.title
+        content.body = text.body
+        content.sound = .default
+        content.categoryIdentifier = bmsCategory
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "cellWatch.\(entry.kind.rawValue)",
+                                                                     content: content, trigger: nil))
+    }
+}

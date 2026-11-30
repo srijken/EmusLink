@@ -32,6 +32,7 @@ final class LiveStore: ObservableObject {
     @Published var week: [WeekdayPlan] = []
     @Published var todayKm = 0.0
     @Published var health = HealthSummary()
+    @Published var cellWatch = CellWatchSummary()
     @Published var temperatureState: TemperatureState = .normal
     @Published var abrpResult = String(localized: "Nothing sent yet")
     @Published var abrpOK = false

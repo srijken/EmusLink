@@ -20,7 +20,7 @@ extension NSUbiquitousKeyValueStore: KeyValueStore {}
 final class CloudBackup {
     /// What is backed up. Not the module's identifier (it differs per iPhone) and not the ABRP queue.
     static let keys = [
-        "energyState.v1", "speedProfile.v1", "dailyDistance.v1", "batteryHealth.v1",
+        "energyState.v1", "speedProfile.v1", "dailyDistance.v1", "batteryHealth.v1", "cellWatch.v1",
         "setKmPerWeekday", "learnFromTrips",
         "abrpApiKey", "abrpToken", "abrpEnabled",
         "tempAlert.enabled", "tempAlert.low", "tempAlert.high",

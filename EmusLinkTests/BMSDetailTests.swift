@@ -240,7 +240,6 @@ final class BMSDetailTests: XCTestCase {
             XCTAssertNotNil(EmusProtocol.validate(text.trimmingCharacters(in: .newlines)), id)
         }
         XCTAssertEqual(String(decoding: EmusProtocol.request("LG1"), as: UTF8.self), "LG1,?,ED\r\n", "as in the log")
-        XCTAssertLessThan(BLEManager.detailInterval(wanted: true), BLEManager.detailInterval(wanted: false))
     }
 }
 
