@@ -52,7 +52,7 @@ struct SettingsView: View {
                     Toggle("Use GPS", isOn: $useLocation)
                         .onChange(of: useLocation) { _, v in model.location.enabled = v }
                 } header: { Text("Location") } footer: {
-                    Text("Needed for speed, consumption per km and the position in ABRP. When iOS asks, choose ‘Always’ so it keeps working while the app is in the background.")
+                    Text("Needed for speed, consumption per km and the position in ABRP. When iOS asks, choose ‘Always’ so it keeps working while the app is in the background. The GPS only runs while the module is connected, and stops a minute after the connection is lost.")
                 }
 
                 Section {

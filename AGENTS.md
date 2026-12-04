@@ -57,7 +57,7 @@ xcodebuild test -project EmusLink.xcodeproj -scheme EmusLink \
 | `CloudBackup.swift` | Backup of the learned data and settings to iCloud key-value storage |
 | `AlertNotifier.swift` | Local notifications (temperature warning, also on CarPlay) |
 | `ABRPClient.swift` | Telemetry to the ABRP/Iternio API; `TelemetryQueue` keeps what could not be sent |
-| `LocationProvider.swift` | GPS |
+| `LocationProvider.swift` | GPS; only runs while the module is connected (plus a minute's grace) |
 | `LiveStore.swift` | `ObservableObject` with everything the screens show (main thread only) |
 | `AppConfig.swift` | Defaults from the build configuration (xcconfig → Info.plist) |
 | `AppModel.swift` | Ties everything together (singleton); demo data in the simulator |
