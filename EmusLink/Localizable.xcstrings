@@ -1671,12 +1671,12 @@
         }
       }
     },
-    "Needed for speed, consumption per km and the position in ABRP. When iOS asks, choose ‘Always’ so it keeps working while the app is in the background." : {
+    "Needed for speed, consumption per km and the position in ABRP. When iOS asks, choose ‘Always’ so it keeps working while the app is in the background. The GPS only runs while the module is connected, and stops a minute after the connection is lost." : {
       "localizations" : {
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nodig voor snelheid, verbruik per km en de positie in ABRP. Kies bij de vraag van iOS voor ‘Altijd’, dan blijft het werken als de app op de achtergrond staat."
+            "value" : "Nodig voor snelheid, verbruik per km en de positie in ABRP. Kies bij de vraag van iOS voor ‘Altijd’, dan blijft het werken als de app op de achtergrond staat. De GPS staat alleen aan als de module verbonden is, en gaat een minuut na het wegvallen van de verbinding uit."
           }
         }
       }

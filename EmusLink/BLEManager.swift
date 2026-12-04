@@ -14,6 +14,9 @@ final class BLEManager: NSObject {
     let queue = DispatchQueue(label: "\(AppConfig.bundleID).ble", qos: .userInitiated)
     weak var store: LiveStore?
 
+    /// On the main thread, whenever the connection state changes.
+    var onConnection: ((ConnectionState) -> Void)?
+
     /// After every valid sentence, on `queue` (also in the background).
     var onSentence: ((BMSSnapshot, String) -> Void)?
 
@@ -207,9 +210,10 @@ final class BLEManager: NSObject {
     }
 
     private func setConnection(_ state: ConnectionState, name: String? = nil) {
-        DispatchQueue.main.async { [weak store] in
+        DispatchQueue.main.async { [weak self, weak store] in
             store?.connection = state
             if let name { store?.deviceName = name }
+            self?.onConnection?(state)
         }
     }
 

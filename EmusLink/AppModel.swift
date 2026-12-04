@@ -38,6 +38,10 @@ final class AppModel {
         ble.store = store
         abrp.store = store
 
+        // The GPS only runs while the module is connected: without it the phone is not in the car.
+        ble.onConnection = { [location] state in location.setLinkUp(state == .connected) }
+        location.onStop = { [store] in store.location = nil }
+
         location.onLocation = { [energy, daily, store] loc in
             let km = energy.addLocation(loc)
             daily.add(km: km, at: loc.timestamp)
