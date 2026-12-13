@@ -15,6 +15,7 @@ struct InsightsView: View {
                     tripsCard
                     BatteryHealthCard(summary: store.health)
                     CellWatchLink(summary: store.cellWatch)
+                    EnergyLedgerLink()
                     Button("Clear measurements", role: .destructive) { confirmClear = true }
                         .buttonStyle(.bordered)
                 }

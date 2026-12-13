@@ -91,6 +91,36 @@
         }
       }
     },
+    "12 months" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 maanden"
+          }
+        }
+      }
+    },
+    "30 days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 dagen"
+          }
+        }
+      }
+    },
+    "7 days" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 dagen"
+          }
+        }
+      }
+    },
     "A notification and a banner (also on CarPlay) when the coldest or warmest part of the battery passes a limit. Check your battery's data sheet for its own limits." : {
       "localizations" : {
         "nl" : {
@@ -147,6 +177,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Na stilstaan"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alles"
           }
         }
       }
@@ -671,6 +711,26 @@
         }
       }
     },
+    "Charged" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladen"
+          }
+        }
+      }
+    },
+    "Charged (phone connected)" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladen (telefoon verbonden)"
+          }
+        }
+      }
+    },
     "Charger connected" : {
       "localizations" : {
         "nl" : {
@@ -687,6 +747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lader losgekoppeld"
+          }
+        }
+      }
+    },
+    "Charges" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laadbeurten"
           }
         }
       }
@@ -727,6 +797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laden klaar"
+          }
+        }
+      }
+    },
+    "Charging while the phone is not in the car is seen when it connects again: the BMS then reports more stored charge than when the connection was lost. Less charge means energy went while nobody was looking, for example a drive without the phone." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden terwijl de telefoon niet in de auto is, ziet de app bij de volgende verbinding: het BMS meldt dan meer opgeslagen lading dan toen de verbinding wegviel. Minder lading betekent dat er energie verdween terwijl niemand keek, bijvoorbeeld een rit zonder telefoon."
           }
         }
       }
@@ -777,6 +857,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Het logboek van de celbewaking en de nulmeting wissen?"
+          }
+        }
+      }
+    },
+    "Clear the energy history" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energiegeschiedenis wissen"
+          }
+        }
+      }
+    },
+    "Clear the energy history?" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De energiegeschiedenis wissen?"
           }
         }
       }
@@ -941,6 +1041,16 @@
         }
       }
     },
+    "Date" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
     "Day" : {
       "localizations" : {
         "nl" : {
@@ -1041,6 +1151,16 @@
         }
       }
     },
+    "Energy" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Energie"
+          }
+        }
+      }
+    },
     "Energy comes from the BMS (voltage × current), distance from the phone's GPS. A new trip starts automatically after 30 minutes of standing still. Energy while charging is not counted, and kilometres only count while the app is connected to the module." : {
       "localizations" : {
         "nl" : {
@@ -1127,6 +1247,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gevonden: %@"
+          }
+        }
+      }
+    },
+    "Gone while not connected" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verdwenen zonder verbinding"
           }
         }
       }
@@ -1321,6 +1451,16 @@
         }
       }
     },
+    "Kind" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soort"
+          }
+        }
+      }
+    },
     "Last 10 km" : {
       "localizations" : {
         "nl" : {
@@ -1347,6 +1487,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laatste 2 km"
+          }
+        }
+      }
+    },
+    "Last 30 days: %@ used, %@ charged" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laatste 30 dagen: %@ verbruikt, %@ geladen"
           }
         }
       }
@@ -1601,6 +1751,16 @@
         }
       }
     },
+    "Measured since %@, at the battery: charging losses in the charger are not included." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemeten sinds %@, aan de accu: laadverliezen in de lader tellen niet mee."
+          }
+        }
+      }
+    },
     "Measured while driving, per speed band of 10 km/h, including accelerating, regeneration and heating. The large number is the range of speeds where consumption is at most 6 % above the lowest; lowest is the best band of 20 km/h. Small points have little data (under 20 km). Everything is higher in winter." : {
       "localizations" : {
         "nl" : {
@@ -1727,6 +1887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen celzinnen ontvangen."
+          }
+        }
+      }
+    },
+    "No charges seen yet." : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nog geen laadbeurten gezien."
           }
         }
       }
@@ -1947,6 +2117,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deel"
+          }
+        }
+      }
+    },
+    "Period" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periode"
           }
         }
       }
@@ -2677,6 +2857,16 @@
         }
       }
     },
+    "Used" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbruikt"
+          }
+        }
+      }
+    },
     "Used until the app has learned a day from at least 3 measurements, or when learning is off." : {
       "localizations" : {
         "nl" : {
@@ -2807,6 +2997,16 @@
         }
       }
     },
+    "kWh" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kWh"
+          }
+        }
+      }
+    },
     "km ago" : {
       "localizations" : {
         "nl" : {
@@ -2833,6 +3033,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nog niet"
+          }
+        }
+      }
+    },
+    "of which with the phone connected" : {
+      "localizations" : {
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "waarvan met de telefoon verbonden"
           }
         }
       }

@@ -22,6 +22,7 @@ final class AppModel {
     let daily = DailyDistance()
     let health = BatteryHealth()
     let cellWatch = CellWatch()
+    let ledger = EnergyLedger()
     let temperature = TemperatureMonitor()
     let liveActivity = LiveActivityController()
     private var activityTimer: Timer?
@@ -39,9 +40,10 @@ final class AppModel {
         abrp.store = store
 
         // The GPS only runs while the module is connected: without it the phone is not in the car.
-        ble.onConnection = { [location, liveActivity] state in
+        ble.onConnection = { [location, liveActivity, ledger] state in
             location.setLinkUp(state == .connected)
             liveActivity.connectionChanged(state)
+            ledger.connectionChanged(connected: state == .connected)
         }
         location.onStop = { [store] in store.location = nil }
 
@@ -83,6 +85,10 @@ final class AppModel {
             if let sample = energy.addPower(watts: -(v * i), charging: snap.isCharging) {
                 speedProfile.add(sample)
             }
+            ledger.addPower(watts: -(v * i), charger: snap.status?.chargerConnected ?? false, soc: snap.soc, at: Date())
+        }
+        if id == "BC1", let ah = snap.chargeAh, let v = snap.packVoltage {
+            ledger.addReading(chargeAh: ah, voltage: v, soc: snap.soc, at: Date())
         }
         abrp.maybeSend(snap, location: location.latest)
         if id == "ST1", let status = snap.status {
@@ -127,6 +133,7 @@ final class AppModel {
         daily.reload()
         health.reload()
         cellWatch.reload()
+        ledger.reload()
         DispatchQueue.main.async { [self] in
             store.energy = energy.summary()
             refreshInsights()
@@ -138,6 +145,7 @@ final class AppModel {
     func saveAll() {
         health.flush()
         cellWatch.flush()
+        ledger.flush()
         ble.queue.async { [backup] in backup.backUp() }
     }
 
@@ -268,6 +276,7 @@ final class AppModel {
         seedDemoDays()
         seedDemoHealth()
         seedDemoCellWatch()
+        seedDemoLedger()
         var t = 0.0
         let timer = DispatchSource.makeTimerSource(queue: ble.queue)
         timer.schedule(deadline: .now(), repeating: 0.5)
@@ -367,6 +376,28 @@ final class AppModel {
             let weak = -60 - Double(21 - back) * 2.5                      // −60 → −110 mV
             cellWatch.addVoltages(cells(4.08, weakMv: weak), current: 0, soc: 95, at: day)
             cellWatch.addVoltages(cells(3.95, weakMv: weak - 45), current: -160, soc: 90, at: day.addingTimeInterval(600))
+        }
+    }
+
+    /// Three months of made-up drives and charges, so the Energy screen shows something.
+    private func seedDemoLedger() {
+        guard ledger.summary(.all).since == nil else { return }
+        var ah = 180.0
+        for back in stride(from: 90, through: 1, by: -1) {
+            guard let day = ledger.calendar.date(byAdding: .day, value: -back, to: Date())?
+                .addingTimeInterval(8 * 3600) else { continue }
+            ledger.connectionChanged(connected: true, at: day)
+            ledger.addReading(chargeAh: ah, voltage: 372, soc: ah / 2.34, at: day)
+            let minutes = 15 + (back * 7) % 40
+            for s in 0..<(minutes * 6) {                                  // a sample every 10 s
+                let watts = 14_000 + Double((s * 37) % 20) * 600 - (s % 9 == 0 ? 25_000 : 0)
+                ledger.addPower(watts: watts, charger: false, soc: ah / 2.34, at: day.addingTimeInterval(Double(s) * 10))
+            }
+            ah -= Double(minutes) * 0.55
+            let end = day.addingTimeInterval(Double(minutes) * 60)
+            ledger.addReading(chargeAh: ah, voltage: 368, soc: ah / 2.34, at: end)
+            ledger.connectionChanged(connected: false, at: end)
+            if ah < 110 { ah = 215 }                                      // charged at home that night
         }
     }
 }
