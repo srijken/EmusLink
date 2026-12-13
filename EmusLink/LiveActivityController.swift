@@ -2,20 +2,18 @@ import Foundation
 import ActivityKit
 import UIKit
 
-/// Starts, updates and ends the Live Activity while the car is on.
+/// Starts, updates and ends the Live Activity while the module is connected.
 /// iOS only lets an app start a Live Activity while it is in the foreground (the app on screen,
-/// or its CarPlay screen); after that it can be updated from the background. Main thread only.
+/// or its CarPlay screen); after that it can be updated from the background. It ends as soon as the
+/// Bluetooth link drops: iOS wakes the app for that, but suspends it again soon after, so waiting
+/// would leave the activity on the lock screen. Main thread only.
 final class LiveActivityController {
     /// Updates more often than this are throttled by iOS anyway.
     static let updateInterval: TimeInterval = 10
-    /// Without the module for this long, the car counts as off and the activity ends.
-    static let endAfterDisconnect: TimeInterval = 120
-
     private let defaults: UserDefaults
     private var activity: Activity<DriveAttributes>?
     private var lastState: DriveAttributes.ContentState?
     private var lastUpdate = Date.distantPast
-    private var disconnectedSince: Date?
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -68,11 +66,9 @@ final class LiveActivityController {
     func tick(store: LiveStore, now: Date = Date()) {
         guard enabled else { return }
         guard store.connection == .connected else {
-            if disconnectedSince == nil { disconnectedSince = now }
-            if let since = disconnectedSince, now.timeIntervalSince(since) >= Self.endAfterDisconnect { end() }
+            end()                               // also one left over from an earlier run of the app
             return
         }
-        disconnectedSince = nil
         guard let state = Self.state(snapshot: store.snapshot, rangeKm: store.rangeKm,
                                      whPerKm: store.planningWhPerKm, tripKm: store.energy.tripKm,
                                      temperature: store.temperatureState) else { return }
@@ -105,11 +101,30 @@ final class LiveActivityController {
         Task { await activity.update(content) }
     }
 
+    /// On the main thread, whenever the Bluetooth connection changes.
+    func connectionChanged(_ state: ConnectionState) {
+        if Self.shouldEnd(for: state) { end() }
+    }
+
+    /// Anything but a working connection ends the activity: searching and connecting included.
+    static func shouldEnd(for state: ConnectionState) -> Bool { state != .connected }
+
+    /// Ends every EmusLink activity. Asks iOS for a little time first: the app may be in the background,
+    /// woken only because the connection dropped.
     func end() {
-        guard let activity else { return }
-        self.activity = nil
+        let all = Activity<DriveAttributes>.activities
+        activity = nil
         lastState = nil
-        Task { await activity.end(nil, dismissalPolicy: .immediate) }
+        guard !all.isEmpty else { return }
+        var task: UIBackgroundTaskIdentifier = .invalid
+        task = UIApplication.shared.beginBackgroundTask(withName: "liveActivity.end") {
+            UIApplication.shared.endBackgroundTask(task)
+        }
+        let id = task
+        Task {
+            for a in all { await a.end(nil, dismissalPolicy: .immediate) }
+            await MainActor.run { UIApplication.shared.endBackgroundTask(id) }
+        }
     }
 
     private func content(_ state: DriveAttributes.ContentState) -> ActivityContent<DriveAttributes.ContentState> {

@@ -39,7 +39,10 @@ final class AppModel {
         abrp.store = store
 
         // The GPS only runs while the module is connected: without it the phone is not in the car.
-        ble.onConnection = { [location] state in location.setLinkUp(state == .connected) }
+        ble.onConnection = { [location, liveActivity] state in
+            location.setLinkUp(state == .connected)
+            liveActivity.connectionChanged(state)
+        }
         location.onStop = { [store] in store.location = nil }
 
         location.onLocation = { [energy, daily, store] loc in

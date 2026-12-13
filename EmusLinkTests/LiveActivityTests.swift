@@ -43,4 +43,11 @@ final class LiveActivityTests: XCTestCase {
         XCTAssertTrue(LiveActivityController.shouldUpdate(from: a, to: a, since: LiveActivityController.refreshInterval),
                       "refreshed now and then, so it does not go stale")
     }
+
+    func testEndsAsSoonAsTheLinkIsLost() {
+        XCTAssertFalse(LiveActivityController.shouldEnd(for: .connected))
+        for state in [ConnectionState.off, .idle, .scanning, .connecting] {
+            XCTAssertTrue(LiveActivityController.shouldEnd(for: state), "\(state)")
+        }
+    }
 }

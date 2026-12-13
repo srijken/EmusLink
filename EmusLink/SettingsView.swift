@@ -59,7 +59,7 @@ struct SettingsView: View {
                     Toggle("Live Activity while driving", isOn: $liveActivity)
                         .onChange(of: liveActivity) { _, v in model.liveActivity.enabled = v }
                 } header: { Text("Live Activity") } footer: {
-                    Text("Battery, range and consumption on the lock screen, in the Dynamic Island and on the CarPlay screen. It starts when the app or its CarPlay screen is open while the module is connected, and ends two minutes after the car is switched off.")
+                    Text("Battery, range and consumption on the lock screen, in the Dynamic Island and on the CarPlay screen. It starts when the app or its CarPlay screen is open while the module is connected, and ends as soon as the connection is lost.")
                 }
 
                 Section {
