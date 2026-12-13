@@ -35,7 +35,7 @@ xcodebuild test -project EmusLink.xcodeproj -scheme EmusLink \
 - GitHub Actions runs the same tests on every push to `main` and on pull requests (`.github/workflows/tests.yml`); when they pass on `main`, `.github/workflows/testflight.yml` uploads a build to TestFlight (only once its secrets are set, see the README). A push to `main` is therefore a release to the testers.
 - The tests run there without `Config/Local.xcconfig` and with the Xcode of the runner, which can be older than yours.
 - Unit tests live in `EmusLinkTests/` (XCTest, `@testable import EmusLink`), one file per component.
-- Run the tests after every change and add tests for new logic or a fixed bug. Covered: the protocol (CRC, sentences, decoding, the cells, status and events log), `EnergyTracker` (averages, trips, the points of the consumption chart), `SpeedProfile`, `DailyDistance` and `ChargeAdvice`, `BatteryHealth` and `TemperatureMonitor`, `CellWatch` and the cell request schedule, `CloudBackup`, the Live Activity's content and throttling, `LiveStore` (range), the ABRP telemetry, URL and offline queue, module matching, and the string catalogs.
+- Run the tests after every change and add tests for new logic or a fixed bug. Covered: the protocol (CRC, sentences, decoding, the cells, status and events log), `EnergyTracker` (averages, trips, the points of the consumption chart), `SpeedProfile`, `DailyDistance` and `ChargeAdvice`, `BatteryHealth` and `TemperatureMonitor`, `CellWatch` and the cell request schedule, `EnergyLedger`, `CloudBackup`, the Live Activity's content and throttling, `LiveStore` (range), the ABRP telemetry, URL and offline queue, module matching, and the string catalogs.
 - Keep logic testable: calculations belong in `EmusProtocol`, `EnergyTracker`, `LiveStore` or a static function, not in a View or a CoreBluetooth delegate. Pass time (`now:`/`at:`) and `UserDefaults` as parameters instead of hard-coding `Date()` and `.standard`; tests use their own `UserDefaults(suiteName:)`.
 - The tests run inside the app in the simulator (demo mode). Not tested automatically: Bluetooth, GPS, CarPlay and the layout of the screens. Check those in the simulator or on an iPhone.
 
@@ -54,6 +54,7 @@ xcodebuild test -project EmusLink.xcodeproj -scheme EmusLink \
 | `LiveActivityController.swift` | Starts, updates and ends the Live Activity |
 | `Shared/DriveAttributes.swift` | The Live Activity's data, shared by the app and the widget extension |
 | `EmusLinkWidgets/` | Widget extension: the Live Activity's views (lock screen, Dynamic Island, CarPlay/Watch), with its own string catalog |
+| `EnergyLedger.swift`, `EnergyLedgerView.swift` | Energy used and charged per day; charges while not connected derived from the stored charge (BC1) across a disconnection |
 | `CloudBackup.swift` | Backup of the learned data and settings to iCloud key-value storage |
 | `AlertNotifier.swift` | Local notifications (temperature warning, also on CarPlay) |
 | `ABRPClient.swift` | Telemetry to the ABRP/Iternio API; `TelemetryQueue` keeps what could not be sent |
@@ -70,7 +71,7 @@ xcodebuild test -project EmusLink.xcodeproj -scheme EmusLink \
 ## Conventions
 
 - **Language**: code, comments, documentation and commit messages are in English.
-- **Threads**: Bluetooth processing runs on `BLEManager.queue`; `LiveStore` is only updated on the main thread (at most a few times per second). `EnergyTracker`, `SpeedProfile`, `DailyDistance`, `BatteryHealth`, `TemperatureMonitor`, `CellWatch`, `ABRPClient` and `LocationProvider` are thread-safe with an `NSLock`. Keep it that way.
+- **Threads**: Bluetooth processing runs on `BLEManager.queue`; `LiveStore` is only updated on the main thread (at most a few times per second). `EnergyTracker`, `SpeedProfile`, `DailyDistance`, `BatteryHealth`, `TemperatureMonitor`, `CellWatch`, `EnergyLedger`, `ABRPClient` and `LocationProvider` are thread-safe with an `NSLock`. Keep it that way.
 - **Signs and units**: current from the BMS is positive while charging; power and consumption follow the ABRP convention (positive = consumption, negative = charging/regeneration). Consumption is in Wh/km.
 - **Writing to the module**: only to characteristic `BB460003`, and only request sentences (`XX1,?,` + CRC). Never send `LG1,c` (clears the events log), `SC1` (sets the SoC), `RS1` (resets the BMS) or a configuration sentence. `BB460004` is the module's name setting (writing renames the module!) and `0005` is probably configuration too. Do not touch them.
 - **Persisted data**: a new `UserDefaults` key that should survive a reinstall goes into `CloudBackup.keys`; a component that keeps it in memory needs a `reload()` that `AppModel.cloudChanged()` calls. Device-specific values (the module's identifier) and the ABRP queue are not backed up.
